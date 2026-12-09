@@ -15,8 +15,6 @@ dist/
 .env.*
 .DS_Store
 .idea/
-.vscode/*
-!.vscode/extensions.json
 
 # logs
 npm-debug.log*
