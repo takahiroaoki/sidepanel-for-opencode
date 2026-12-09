@@ -1,0 +1,1 @@
+# opencode-on-sidepanel
