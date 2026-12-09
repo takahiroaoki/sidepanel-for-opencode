@@ -8,8 +8,8 @@ import {
   buildHeaders,
   connectAndDetect,
   createApiClient,
-  normalizeV2Message,
   type FetchLike,
+  normalizeV2Message,
 } from '../apiClient'
 
 const settings: ConnectionSettings = {
@@ -47,7 +47,7 @@ describe('Basic auth', () => {
 
   it('encodes non-ASCII passwords as UTF-8', () => {
     const header = buildAuthHeader('パス🔑')
-    const decoded = new TextDecoder().decode(Uint8Array.from(atob(header!.slice(6)), (c) => c.charCodeAt(0)))
+    const decoded = new TextDecoder().decode(Uint8Array.from(atob((header ?? '').slice(6)), (c) => c.charCodeAt(0)))
     expect(decoded).toBe('opencode:パス🔑')
   })
 
@@ -87,7 +87,9 @@ describe('connectAndDetect', () => {
   })
 
   it('reports an auth error on 401 (password only, no username hint)', async () => {
-    const m = mockFetch({ 'GET /api/info': () => json({ _tag: 'UnauthorizedError', message: 'Authentication required' }, 401) })
+    const m = mockFetch({
+      'GET /api/info': () => json({ _tag: 'UnauthorizedError', message: 'Authentication required' }, 401),
+    })
     const state = await connectAndDetect(settings, m.fetch)
     expect(state).toMatchObject({ status: 'error', errorKind: 'auth' })
     expect(state.errorMessage).toContain('Password')
@@ -183,7 +185,8 @@ describe('V2 client', () => {
 
   it('sends a prompt as { text }', async () => {
     const m = mockFetch({
-      'POST /api/session/s1/prompt': () => json({ data: { id: 'msg_1', sessionID: 's1', type: 'user', time: { created: 1 } } }),
+      'POST /api/session/s1/prompt': () =>
+        json({ data: { id: 'msg_1', sessionID: 's1', type: 'user', time: { created: 1 } } }),
     })
     const res = await createApiClient(settings, m.fetch).sendPrompt('s1', 'hello')
     expect(JSON.parse(String(m.calls[0].init?.body))).toEqual({ text: 'hello' })
@@ -224,7 +227,13 @@ describe('V2 client', () => {
         time: { created: 3, completed: 5 },
         content: [
           { type: 'reasoning', text: 'thinking' },
-          { type: 'tool', id: 't1', name: 'read', state: { status: 'completed', input: { p: 1 }, content: [{ type: 'text', text: 'out' }] }, time: { created: 3 } },
+          {
+            type: 'tool',
+            id: 't1',
+            name: 'read',
+            state: { status: 'completed', input: { p: 1 }, content: [{ type: 'text', text: 'out' }] },
+            time: { created: 3 },
+          },
           { type: 'text', text: 'Answer' },
         ],
       },
@@ -243,14 +252,24 @@ describe('V2 client', () => {
   })
 
   it('throws ApiError with server message on failure', async () => {
-    const m = mockFetch({ 'POST /api/session/s1/prompt': () => json({ _tag: 'SessionNotFoundError', message: 'Session not found' }, 404) })
-    const err = await createApiClient(settings, m.fetch).sendPrompt('s1', 'x').catch((e: unknown) => e)
+    const m = mockFetch({
+      'POST /api/session/s1/prompt': () => json({ _tag: 'SessionNotFoundError', message: 'Session not found' }, 404),
+    })
+    const err = await createApiClient(settings, m.fetch)
+      .sendPrompt('s1', 'x')
+      .catch((e: unknown) => e)
     expect(err).toBeInstanceOf(ApiError)
     expect(err).toMatchObject({ status: 404, tag: 'SessionNotFoundError', message: 'Session not found' })
   })
 
   describe('permissions', () => {
-    const req = (id: string, sessionID = 's1') => ({ id, sessionID, action: 'shell', resources: ['ls -la'], save: ['ls *'] })
+    const req = (id: string, sessionID = 's1') => ({
+      id,
+      sessionID,
+      action: 'shell',
+      resources: ['ls -la'],
+      save: ['ls *'],
+    })
 
     it('lists pending requests without a location', async () => {
       const m = mockFetch({
@@ -267,7 +286,9 @@ describe('V2 client', () => {
       })
       const list = await createApiClient(settings, m.fetch).listPermissions('/repo x')
       expect(list.map((p) => p.id)).toEqual(['per_1'])
-      expect(decodeURIComponent(m.calls[0].url)).toBe('http://localhost:4096/api/permission/request?location[directory]=/repo x')
+      expect(decodeURIComponent(m.calls[0].url)).toBe(
+        'http://localhost:4096/api/permission/request?location[directory]=/repo x',
+      )
     })
 
     it('returns [] for a malformed list body', async () => {
@@ -323,7 +344,13 @@ describe('normalizeV2Message', () => {
   it('drops succeeded idle markers but keeps failures', () => {
     expect(normalizeV2Message({ id: 'i', type: 'idle', outcome: 'succeeded', time: { created: 1 } })).toBeNull()
     expect(
-      normalizeV2Message({ id: 'i', type: 'idle', outcome: 'failed', error: { type: 'x', message: 'bad' }, time: { created: 1 } }),
+      normalizeV2Message({
+        id: 'i',
+        type: 'idle',
+        outcome: 'failed',
+        error: { type: 'x', message: 'bad' },
+        time: { created: 1 },
+      }),
     ).toMatchObject({ role: 'system', parts: [{ type: 'error', message: 'bad' }] })
   })
 })

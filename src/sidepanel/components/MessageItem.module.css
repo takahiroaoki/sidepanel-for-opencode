@@ -60,8 +60,7 @@
 .typing {
   width: 18px;
   height: 6px;
-  background:
-    radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 0 50% / 6px 6px repeat-x;
+  background: radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 0 50% / 6px 6px repeat-x;
   animation: typing 1s steps(3) infinite;
 }
 
@@ -102,7 +101,7 @@
 }
 
 .collapsible > summary::before {
-  content: '▸';
+  content: "▸";
   font-size: 10px;
   color: var(--fg-subtle);
   transition: transform 0.12s ease;

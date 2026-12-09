@@ -6,6 +6,9 @@ dist/
 .vite/
 *.tsbuildinfo
 
+# test output
+.vitest/
+
 # local env / editor
 *.local
 .env

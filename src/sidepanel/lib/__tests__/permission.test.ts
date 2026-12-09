@@ -36,7 +36,12 @@ describe('reconcilePermissions', () => {
   })
 
   it('drops current items that are neither in the snapshot nor asked during the load', () => {
-    const result = reconcilePermissions({ snapshot: [req('a')], current: [req('a'), req('old')], resolvedIds: none, askedDuringLoad: none })
+    const result = reconcilePermissions({
+      snapshot: [req('a')],
+      current: [req('a'), req('old')],
+      resolvedIds: none,
+      askedDuringLoad: none,
+    })
     expect(ids(result)).toEqual(['a'])
   })
 

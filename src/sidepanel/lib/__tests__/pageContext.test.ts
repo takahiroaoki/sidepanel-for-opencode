@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { PageContext } from '../../../types/opencode'
-import { buildPromptWithContext, compactWhitespace, fenceFor, friendlyInjectionError, isRestrictedUrl, PageContextError, truncateText } from '../pageContext'
+import {
+  buildPromptWithContext,
+  compactWhitespace,
+  fenceFor,
+  friendlyInjectionError,
+  isRestrictedUrl,
+  PageContextError,
+  truncateText,
+} from '../pageContext'
 
 const ctx: PageContext = {
   title: 'Example Page',
@@ -35,7 +43,13 @@ describe('compactWhitespace', () => {
 
 describe('isRestrictedUrl', () => {
   it('detects browser-internal pages', () => {
-    for (const url of ['chrome://extensions', 'edge://settings', 'chrome-extension://abc/x.html', 'about:blank', 'https://chromewebstore.google.com/detail/x']) {
+    for (const url of [
+      'chrome://extensions',
+      'edge://settings',
+      'chrome-extension://abc/x.html',
+      'about:blank',
+      'https://chromewebstore.google.com/detail/x',
+    ]) {
       expect(isRestrictedUrl(url)).toBe(true)
     }
     expect(isRestrictedUrl('https://example.com')).toBe(false)
@@ -55,31 +69,31 @@ describe('buildPromptWithContext', () => {
   it('mode full includes title, URL, selection and body as Markdown', () => {
     const out = buildPromptWithContext('Summarize this', ctx, 'full')
     expect(out.startsWith('Summarize this\n\n---\n')).toBe(true)
-    expect(out).toContain('## 参照中の Web ページ')
-    expect(out).toContain('- タイトル: Example Page')
+    expect(out).toContain('## Current Web Page')
+    expect(out).toContain('- Title: Example Page')
     expect(out).toContain('- URL: https://example.com/a')
-    expect(out).toContain('### 選択テキスト\n\n```text\nselected words\n```')
-    expect(out).toContain('### ページ本文\n\n```text\nBody line 1\nBody line 2\n```')
-    expect(out).not.toContain('切り詰め')
+    expect(out).toContain('### Selected Text\n\n```text\nselected words\n```')
+    expect(out).toContain('### Page Body\n\n```text\nBody line 1\nBody line 2\n```')
+    expect(out).not.toContain('truncated')
   })
 
   it('mode full marks truncated bodies and omits empty selections', () => {
     const out = buildPromptWithContext('Q', { ...ctx, selectedText: '', truncated: true }, 'full')
-    expect(out).not.toContain('### 選択テキスト')
-    expect(out).toContain('### ページ本文（上限文字数で切り詰め済み）')
+    expect(out).not.toContain('### Selected Text')
+    expect(out).toContain('### Page Body (truncated at the character limit)')
   })
 
   it('mode selection includes only the selection (no body)', () => {
     const out = buildPromptWithContext('Explain', ctx, 'selection')
-    expect(out).toContain('- タイトル: Example Page')
+    expect(out).toContain('- Title: Example Page')
     expect(out).toContain('```text\nselected words\n```')
     expect(out).not.toContain('Body line 1')
-    expect(out).not.toContain('### ページ本文')
+    expect(out).not.toContain('### Page Body')
   })
 
   it('mode selection with no selection says so', () => {
     const out = buildPromptWithContext('Explain', { ...ctx, selectedText: '   ' }, 'selection')
-    expect(out).toContain('(選択テキストはありません)')
+    expect(out).toContain('(No text selected)')
   })
 
   it('uses a longer fence when content contains backticks', () => {
@@ -93,25 +107,32 @@ describe('buildPromptWithContext', () => {
 describe('friendlyInjectionError', () => {
   it('guides to site access settings on permission errors', () => {
     const err = friendlyInjectionError(
-      new Error('Cannot access contents of url "https://example.com/". Extension manifest must request permission to access this host.'),
+      new Error(
+        'Cannot access contents of url "https://example.com/". Extension manifest must request permission to access this host.',
+      ),
       'https://example.com/',
     )
     expect(err).toBeInstanceOf(PageContextError)
-    expect(err.message).toContain('サイトへのアクセス')
+    expect(err.message).toContain('Site access')
     expect(err.message).toContain('https://example.com/')
-    expect(err.message).toContain('拡張機能アイコン')
+    expect(err.message).toContain('extension icon')
   })
 
   it('reports file:// access before the generic permission message', () => {
-    const err = friendlyInjectionError(new Error('Cannot access contents of url "file:///tmp/a.html".'), 'file:///tmp/a.html')
-    expect(err.message).toContain('ファイルの URL へのアクセスを許可する')
+    const err = friendlyInjectionError(
+      new Error('Cannot access contents of url "file:///tmp/a.html".'),
+      'file:///tmp/a.html',
+    )
+    expect(err.message).toContain('Allow access to file URLs')
   })
 
   it('reports browser-internal pages', () => {
-    expect(friendlyInjectionError(new Error('Cannot access a chrome:// URL')).message).toContain('ブラウザ内部ページ')
+    expect(friendlyInjectionError(new Error('Cannot access a chrome:// URL')).message).toContain(
+      'browser-internal page',
+    )
   })
 
   it('falls back to the raw message', () => {
-    expect(friendlyInjectionError(new Error('boom')).message).toBe('ページ内容の取得に失敗しました: boom')
+    expect(friendlyInjectionError(new Error('boom')).message).toBe('Failed to read page content: boom')
   })
 })

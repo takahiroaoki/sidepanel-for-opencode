@@ -1,30 +1,55 @@
-# opencode-on-sidepanel
+# sidepanel-for-opencode
 
-Chrome 拡張機能（Manifest V3 / Side Panel）から、ローカルの OpenCode サーバーのセッションへ「開いているページのタイトル・URL・本文（または選択テキスト）」付きでプロンプトを送信します。
+A Chrome extension (Manifest V3 / Side Panel) that sends prompts to a session on your local [OpenCode](https://opencode.ai) server, optionally with the title, URL, and body text (or selected text) of the page you have open.
 
-仕様は `docs/SPEC.md`。
+Requires an OpenCode **V2** server (`opencode serve`). V1 servers are not supported.
 
-## セットアップ
+## Setup
 
 ```sh
 npm ci
-npm run build        # tsc 型チェック + vite build → dist/
-npm test             # Vitest 単体テスト
-npm run typecheck    # 型チェックのみ
+npm run build        # type check + vite build → dist/
 ```
 
-1. `chrome://extensions` → デベロッパーモード ON →「パッケージ化されていない拡張機能を読み込む」で `dist/` を選択。
-2. 拡張機能 ID を確認し、OpenCode サーバーを起動:
-   `OPENCODE_PASSWORD=<password> opencode serve --port 4096 --cors chrome-extension://<拡張機能ID>`
-3. ツールバーのアイコンでサイドパネルを開き、⚙ 設定で Server URL / Password（起動時に指定した`OPENCODE_PASSWORD`）を入力して「保存して再接続」（Basic 認証のユーザー名は `opencode` 固定。OpenCode V2 の `opencode serve` のみ対応）。
+1. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the `dist/` directory.
+2. Note the extension ID, then start the OpenCode server with that origin allowed via CORS:
 
-## リリース（GitHub Actions）
+   ```sh
+   OPENCODE_PASSWORD=<password> opencode serve --port 4096 --cors chrome-extension://<EXTENSION_ID>
+   ```
 
-`v*` タグを push すると `.github/workflows/release.yml` が typecheck / test / build を行い、`dist/` を zip 化した `sidepanel-for-opencode-<タグ>.zip` を Actions の成果物と GitHub Release に添付します。
+3. Click the toolbar icon to open the side panel. Open **Settings** (gear icon), enter the Server URL and the Password (the `OPENCODE_PASSWORD` you started the server with, or the server password shown in the startup log), then click **Save and reconnect**.
+   The Basic auth username is fixed to `opencode`.
+
+## Development
+
+```sh
+npm run dev           # Vite dev server
+npm run typecheck     # TypeScript type check only
+npm test              # Vitest unit tests
+npm run lint          # Biome lint
+npm run format        # Biome format (writes files)
+npm run format:check  # Biome format check (read-only)
+npm run check         # Biome lint + format + import sort check (read-only; use in CI)
+npm run build         # type check + production build → dist/
+```
+
+## Permissions
+
+- `sidePanel`: show the UI in Chrome's side panel.
+- `activeTab`, `scripting`: read the title, URL, selection, and body text of the active tab.
+- `storage`: save the connection settings (`chrome.storage.local`).
+- Host access to `http://*/*` and `https://*/*`: read the active tab after switching tabs without re-clicking the toolbar icon, and reach the local OpenCode API (`localhost` / `127.0.0.1`).
+
+Page content is only read when you send a prompt with **Attach page content** turned on. Browser-internal pages (e.g. `chrome://`) cannot be read.
+
+## Release (GitHub Actions)
+
+Pushing a `v*` tag triggers `.github/workflows/release.yml`, which runs typecheck, tests, and build, then zips `dist/` as `sidepanel-for-opencode-<tag>.zip` and attaches it to the workflow artifacts and a GitHub Release.
 
 ```sh
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
-- manifest の `version` はタグから数値部分を抽出（`v0.1.0` → `0.1.0`、`v0.1.0-beta.1` → `0.1.0`）。`-` を含むタグはプレリリース扱い。
-- Actions 画面から手動実行（workflow_dispatch）も可能。この場合は `package.json` の version を使い、成果物のみ生成します（Release は作成しない）。
+- The manifest `version` is the numeric part of the tag (`v0.1.0` → `0.1.0`, `v0.1.0-beta.1` → `0.1.0`). Tags containing `-` are published as pre-releases.
+- The workflow can also be run manually (`workflow_dispatch`). In that case it uses the `version` in `package.json` and only produces the artifact (no Release is created).

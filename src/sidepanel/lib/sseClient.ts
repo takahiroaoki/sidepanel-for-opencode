@@ -56,8 +56,9 @@ export class SSEParser {
     const out: SSEMessage[] = []
     const lineBreak = /\r\n|\n|\r/g
     let start = 0
-    let match: RegExpExecArray | null
-    while ((match = lineBreak.exec(this.buffer)) !== null) {
+    for (;;) {
+      const match = lineBreak.exec(this.buffer)
+      if (match === null) break
       // A trailing lone "\r" may be the first half of "\r\n": wait for more data.
       if (match[0] === '\r' && match.index === this.buffer.length - 1) break
       const line = this.buffer.slice(start, match.index)
@@ -253,7 +254,7 @@ export async function subscribeSSE(url: string, options: SubscribeOptions): Prom
     onInvalid: (raw) => console.warn('[sidepanel-for-opencode] invalid SSE JSON skipped', raw.slice(0, 200)),
   })
   try {
-    for (; ;) {
+    for (;;) {
       const { done, value } = await reader.read()
       if (done) break
       for (const message of parser.feed(decoder.decode(value, { stream: true }))) options.onMessage(message)

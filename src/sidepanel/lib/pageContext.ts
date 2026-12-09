@@ -64,6 +64,7 @@ function extractFromPage(): RawPage {
     title: document.title,
     url: location.href,
     selectedText: window.getSelection()?.toString() ?? '',
+    // biome-ignore lint/performance/useDomNodeTextContent: innerText intentionally returns the rendered (visible) text
     bodyText: document.body?.innerText ?? '',
   }
 }
@@ -72,29 +73,31 @@ function extractFromPage(): RawPage {
 export function friendlyInjectionError(error: unknown, url?: string): PageContextError {
   const message = error instanceof Error ? error.message : String(error)
   if (/cannot access a chrome|chrome:\/\/|extensions gallery|cannot be scripted|chrome-extension/i.test(message)) {
-    return new PageContextError('このページ（ブラウザ内部ページ / Web ストア等）は内容を読み取れません。通常の Web ページで実行するか、「ページ内容を添付」を OFF にしてください。')
+    return new PageContextError(
+      'This page (a browser-internal page, the Web Store, etc.) cannot be read. Run on a regular web page, or turn off “Attach page content”.',
+    )
   }
   // Checked before the generic permission branch: file:// errors also say "Cannot access contents of url".
   if (/file:\/\//i.test(message) || url?.startsWith('file://')) {
-    return new PageContextError('ローカルファイルを読み取るには、拡張機能の詳細で「ファイルの URL へのアクセスを許可する」を ON にしてください。')
+    return new PageContextError('To read local files, turn on “Allow access to file URLs” in the extension details.')
   }
   if (/cannot access contents of|permission|host/i.test(message)) {
     return new PageContextError(
-      `このページ${url ? `（${url}）` : ''}へのアクセスが許可されていません。` +
-        'chrome://extensions の本拡張機能の「詳細」で「サイトへのアクセス」を「すべてのサイト」にしてください。' +
-        '「クリック時」に制限している場合は、このタブでツールバーの拡張機能アイコンをクリックすると一時的に許可されます。',
+      `Access to this page${url ? ` (${url})` : ''} is not allowed. ` +
+        'In chrome://extensions, open this extension’s “Details” and set “Site access” to “On all sites”. ' +
+        'If it is restricted to “On click”, clicking the extension icon in the toolbar on this tab grants temporary access.',
     )
   }
-  return new PageContextError(`ページ内容の取得に失敗しました: ${message}`)
+  return new PageContextError(`Failed to read page content: ${message}`)
 }
 
 /** Extracts title / URL / selection / body text from the active tab. */
 export async function getActivePageContext(maxLength: number = DEFAULT_MAX_CONTEXT_LENGTH): Promise<PageContext> {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
-  if (!tab?.id) throw new PageContextError('アクティブなタブが見つかりません。')
+  if (!tab?.id) throw new PageContextError('No active tab found.')
   if (isRestrictedUrl(tab.url)) {
     throw new PageContextError(
-      `このページ（${tab.url}）はブラウザの制限により内容を読み取れません。通常の Web ページで実行するか、「ページ内容を添付」を OFF にしてください。`,
+      `This page (${tab.url}) cannot be read due to browser restrictions. Run on a regular web page, or turn off “Attach page content”.`,
     )
   }
 
@@ -105,7 +108,7 @@ export async function getActivePageContext(maxLength: number = DEFAULT_MAX_CONTE
   } catch (error) {
     throw friendlyInjectionError(error, tab.url)
   }
-  if (!raw) throw new PageContextError('ページ内容を取得できませんでした（結果が空です）。')
+  if (!raw) throw new PageContextError('Could not read page content (empty result).')
 
   const body = truncateText(compactWhitespace(raw.bodyText), maxLength)
   const selection = truncateText(raw.selectedText.trim(), maxLength)
@@ -144,20 +147,20 @@ export function buildPromptWithContext(userText: string, context: PageContext | 
     '',
     '---',
     '',
-    '## 参照中の Web ページ',
+    '## Current Web Page',
     '',
-    `- タイトル: ${context.title || '(無題)'}`,
+    `- Title: ${context.title || '(untitled)'}`,
     `- URL: ${context.url}`,
   ]
 
   const selection = context.selectedText.trim()
   if (mode === 'selection') {
-    lines.push('', '### 選択テキスト', '')
-    lines.push(selection ? codeBlock(selection) : '(選択テキストはありません)')
+    lines.push('', '### Selected Text', '')
+    lines.push(selection ? codeBlock(selection) : '(No text selected)')
   } else {
-    if (selection) lines.push('', '### 選択テキスト', '', codeBlock(selection))
-    lines.push('', `### ページ本文${context.truncated ? '（上限文字数で切り詰め済み）' : ''}`, '')
-    lines.push(context.bodyText ? codeBlock(context.bodyText) : '(本文テキストはありません)')
+    if (selection) lines.push('', '### Selected Text', '', codeBlock(selection))
+    lines.push('', `### Page Body${context.truncated ? ' (truncated at the character limit)' : ''}`, '')
+    lines.push(context.bodyText ? codeBlock(context.bodyText) : '(No body text)')
   }
   return lines.join('\n')
 }

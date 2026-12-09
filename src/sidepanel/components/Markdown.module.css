@@ -19,11 +19,11 @@
   font-weight: 700;
 }
 
-.heading[data-level='1'] {
+.heading[data-level="1"] {
   font-size: 15px;
 }
 
-.heading[data-level='2'] {
+.heading[data-level="2"] {
   font-size: 14px;
 }
 

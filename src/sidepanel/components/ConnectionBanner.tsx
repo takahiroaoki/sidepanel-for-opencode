@@ -1,6 +1,6 @@
 import type { ConnectionState } from '../../types/opencode'
-import { CopyButton } from './CopyButton'
 import styles from './ConnectionBanner.module.css'
+import { CopyButton } from './CopyButton'
 
 interface Props {
   connection: ConnectionState
@@ -27,33 +27,28 @@ export function buildServeCommand(serverUrl: string): string {
 
 const GUIDANCE: Record<NonNullable<ConnectionState['errorKind']>, { title: string; hint: string }> = {
   auth: {
-    title: '認証エラー',
-    hint: '設定の Password を確認してください。opencode serve の起動ログに表示される server password を入力します。',
+    title: 'Authentication error',
+    hint: 'Check the Password in Settings. Enter the server password shown in the startup log of opencode serve.',
   },
   cors: {
-    title: 'Origin（CORS）が拒否されました',
-    hint: '拡張機能の Origin を --cors で許可してサーバーを起動し直してください。',
+    title: 'Origin (CORS) was rejected',
+    hint: 'Restart the server with the extension origin allowed via --cors.',
   },
   network: {
-    title: 'サーバーに接続できません',
-    hint: 'サーバーが起動しているか、Server URL が正しいかを確認してください。起動していない場合は下記コマンドで起動します。',
+    title: 'Cannot connect to the server',
+    hint: 'Check that the server is running and the Server URL is correct. If it is not running, start it with the command below.',
   },
   starting: {
-    title: 'サーバー起動中',
-    hint: 'サーバーの準備が整うまで少し待ってから再接続してください。',
+    title: 'Server is starting',
+    hint: 'Wait a moment until the server is ready, then reconnect.',
   },
   unknown: {
-    title: '接続エラー',
-    hint: 'Server URL と起動中のサーバーを確認してください。',
+    title: 'Connection error',
+    hint: 'Check the Server URL and the running server.',
   },
 }
 
-export function ConnectionBanner({
-  connection,
-  serverUrl,
-  onRetry,
-  onOpenSettings,
-}: Props) {
+export function ConnectionBanner({ connection, serverUrl, onRetry, onOpenSettings }: Props) {
   const showConnection = connection.status === 'error'
   if (!showConnection) return null
   const command = buildServeCommand(serverUrl)
@@ -67,10 +62,10 @@ export function ConnectionBanner({
             <strong>{guidance.title}</strong>
             <div className={styles.headActions}>
               <button type="button" className={styles.link} onClick={onOpenSettings}>
-                設定
+                Settings
               </button>
               <button type="button" className={styles.primary} onClick={onRetry}>
-                再接続
+                Reconnect
               </button>
             </div>
           </div>

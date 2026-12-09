@@ -36,11 +36,17 @@ const STATUS_CLASS: Record<ToolPart['status'], string> = {
 function ToolCall({ part }: { part: ToolPart }) {
   const summary = toolSummary(part.input)
   const input = stringify(part.input)
-  const output = part.output && part.output.length > MAX_TOOL_OUTPUT ? `${part.output.slice(0, MAX_TOOL_OUTPUT)}\n…` : part.output
+  const output =
+    part.output && part.output.length > MAX_TOOL_OUTPUT ? `${part.output.slice(0, MAX_TOOL_OUTPUT)}\n…` : part.output
   return (
     <details className={`${styles.collapsible} ${styles.tool}`}>
       <summary>
-        <span className={`${styles.status} ${STATUS_CLASS[part.status]}`} aria-label={part.status} title={part.status} />
+        <span
+          role="img"
+          className={`${styles.status} ${STATUS_CLASS[part.status]}`}
+          aria-label={part.status}
+          title={part.status}
+        />
         <span className={styles.toolName}>{part.name}</span>
         {summary && <span className={styles.summaryText}>{summary}</span>}
       </summary>
@@ -99,7 +105,7 @@ export const MessageItem = memo(function MessageItem({ message }: { message: Nor
         <span className={styles.role}>{ROLE_LABEL[message.role]}</span>
         {message.label && <span className={styles.label}>{message.label}</span>}
         {message.pending && <span className={styles.label}>sending…</span>}
-        {streaming && <span className={styles.typing} aria-label="生成中" />}
+        {streaming && <span className={styles.typing} role="img" aria-label="Generating" />}
       </header>
       <div className={styles.content}>
         {message.parts.map((part, i) => (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import styles from './App.module.css'
 import { ConnectionBanner } from './components/ConnectionBanner'
 import { Header } from './components/Header'
 import { MessageList } from './components/MessageList'
@@ -8,7 +9,6 @@ import { SessionBar } from './components/SessionBar'
 import { SettingsModal } from './components/SettingsModal'
 import { useOpenCode } from './hooks/useOpenCode'
 import { useSettings } from './hooks/useSettings'
-import styles from './App.module.css'
 
 export default function App() {
   const { settings, saveSettings, sessionId, setSessionId, contextPrefs, setContextPrefs, loaded } = useSettings()
@@ -17,15 +17,16 @@ export default function App() {
 
   // First run with an auth error and no password: open settings right away.
   useEffect(() => {
-    if (oc.connection.status === 'error' && oc.connection.errorKind === 'auth' && !settings.password) setSettingsOpen(true)
+    if (oc.connection.status === 'error' && oc.connection.errorKind === 'auth' && !settings.password)
+      setSettingsOpen(true)
   }, [oc.connection.status, oc.connection.errorKind, settings.password])
 
   const connected = oc.connection.status === 'connected'
   const emptyHint = !connected
-    ? 'OpenCode サーバーに接続すると\nここに会話が表示されます。'
+    ? 'Connect to an OpenCode server\nand your conversation will appear here.'
     : sessionId
-      ? 'メッセージはまだありません。\n開いているページについて質問してみましょう。'
-      : 'セッションがありません。\n「＋新規」で作成するか、そのまま送信してください。'
+      ? 'No messages yet.\nAsk a question about the page you have open.'
+      : 'No sessions yet.\nCreate one with “+ New”, or just send a message.'
 
   return (
     <div className={styles.app}>

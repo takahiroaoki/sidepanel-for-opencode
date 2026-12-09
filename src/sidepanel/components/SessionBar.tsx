@@ -37,10 +37,10 @@ export function SessionBar({ sessions, sessionId, loading, disabled, onSelect, o
         value={sessionId ?? ''}
         onChange={(e) => e.target.value && onSelect(e.target.value)}
         disabled={disabled || sessions.length === 0}
-        aria-label="セッション"
+        aria-label="Session"
         title={current ? `${current.title ?? current.id}\n${current.directory ?? ''}` : undefined}
       >
-        {sessions.length === 0 && <option value="">{loading ? '読み込み中…' : 'セッションがありません'}</option>}
+        {sessions.length === 0 && <option value="">{loading ? 'Loading…' : 'No sessions'}</option>}
         {sessionId && !current && sessions.length > 0 && <option value={sessionId}>{shortId(sessionId)}</option>}
         {sessions.map((s) => (
           <option key={s.id} value={s.id}>
@@ -53,16 +53,26 @@ export function SessionBar({ sessions, sessionId, loading, disabled, onSelect, o
         className={`${styles.icon} ${loading ? styles.spinning : ''}`}
         onClick={onReload}
         disabled={disabled}
-        aria-label="セッション一覧を再読み込み"
-        title="再読み込み"
+        aria-label="Reload session list"
+        title="Reload"
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M21 12a9 9 0 1 1-2.64-6.36" />
           <path d="M21 3v6h-6" />
         </svg>
       </button>
-      <button type="button" className={styles.create} onClick={onCreate} disabled={disabled} title="新規セッション">
-        ＋新規
+      <button type="button" className={styles.create} onClick={onCreate} disabled={disabled} title="New session">
+        + New
       </button>
     </div>
   )

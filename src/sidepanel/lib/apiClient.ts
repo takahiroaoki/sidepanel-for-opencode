@@ -123,7 +123,7 @@ function errorState(kind: ConnectionErrorKind, message: string): ConnectionState
 // ---------------------------------------------------------------------------
 
 const NOT_V2_MESSAGE =
-  'OpenCode V2 サーバー（opencode serve）が見つかりません。Server URL / ポートが opencode serve を指しているか確認してください（V1 サーバーには対応していません）。'
+  'OpenCode V2 server (opencode serve) not found. Check that the Server URL / port points to opencode serve (V1 servers are not supported).'
 
 /**
  * Verifies the server is an OpenCode V2 server via `GET /api/info`.
@@ -135,7 +135,7 @@ export async function connectAndDetect(
 ): Promise<ConnectionState> {
   const base = normalizeBaseUrl(settings.serverUrl)
   if (!/^https?:\/\//i.test(base)) {
-    return errorState('unknown', `Server URL が不正です: "${settings.serverUrl}"`)
+    return errorState('unknown', `Invalid Server URL: "${settings.serverUrl}"`)
   }
   const headers = buildHeaders(settings, { Accept: 'application/json' })
 
@@ -153,40 +153,40 @@ export async function connectAndDetect(
     return errorState(
       'auth',
       settings.password
-        ? '認証に失敗しました（401）。Password を確認してください。'
-        : '認証が必要です（401）。opencode serve の起動ログに表示される server password を設定してください。',
+        ? 'Authentication failed (401). Check the Password.'
+        : 'Authentication required (401). Set the server password shown in the startup log of opencode serve.',
     )
   }
   if (res.status === 403) {
     const { tag, message } = errorMessageFromBody(await readJson(res))
     const detail = tag === 'ForbiddenError' && message ? ` (${message})` : ''
-    return errorState('cors', `Origin が拒否されました（403）${detail}。--cors で拡張機能の Origin を許可してください。`)
+    return errorState('cors', `Origin was rejected (403)${detail}. Allow the extension origin with --cors.`)
   }
   if (res.status === 503) {
-    return errorState('starting', 'サーバーが起動中です（503）。しばらく待ってから再接続してください。')
+    return errorState('starting', 'Server is starting (503). Wait a moment, then reconnect.')
   }
 
   if (res.status === 404 || isHtml) {
-    return errorState('unknown', `${NOT_V2_MESSAGE}（HTTP ${res.status}${isHtml ? ', HTML 応答' : ''}）`)
+    return errorState('unknown', `${NOT_V2_MESSAGE} (HTTP ${res.status}${isHtml ? ', HTML response' : ''})`)
   }
   if (res.ok) {
     const body = await readJson(res)
     if (isServerInfo(body)) return { status: 'connected', serverVersion: body.version }
-    return errorState('unknown', `${NOT_V2_MESSAGE}（/api/info の応答が想定外の形式です）`)
+    return errorState('unknown', `${NOT_V2_MESSAGE} (unexpected response format from /api/info)`)
   }
 
   const { message } = errorMessageFromBody(await readJson(res))
-  return errorState('unknown', `予期しない応答です（HTTP ${res.status}）${message ? `: ${message}` : ''}`)
+  return errorState('unknown', `Unexpected response (HTTP ${res.status})${message ? `: ${message}` : ''}`)
 }
 
 function networkErrorState(error: unknown): ConnectionState {
   if (error instanceof DOMException && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
-    return errorState('network', 'サーバーが応答しません（タイムアウト）。')
+    return errorState('network', 'The server did not respond (timeout).')
   }
   const detail = error instanceof Error ? error.message : String(error)
   return errorState(
     'network',
-    `サーバーに接続できません（${detail}）。サーバー未起動、URL の誤り、または CORS 拒否の可能性があります。`,
+    `Cannot connect to the server (${detail}). The server may not be running, the URL may be wrong, or CORS may have rejected the request.`,
   )
 }
 
@@ -210,9 +210,7 @@ function sortSessions(sessions: NormalizedSession[]): NormalizedSession[] {
 
 function toolContentText(content: V2ToolContent[] | undefined): string | undefined {
   if (!content) return undefined
-  const text = content
-    .map((c) => (c.type === 'text' && typeof c.text === 'string' ? c.text : `[${c.type}]`))
-    .join('\n')
+  const text = content.map((c) => (c.type === 'text' && typeof c.text === 'string' ? c.text : `[${c.type}]`)).join('\n')
   return text || undefined
 }
 
@@ -309,14 +307,15 @@ export interface OpenCodeClient {
    * (child sessions included). A 404 (already answered / aborted elsewhere) resolves
    * with `{ alreadyResolved: true }` instead of throwing.
    */
-  replyPermission(sessionId: string, requestId: string, body: V2PermissionReplyBody): Promise<{ alreadyResolved: boolean }>
+  replyPermission(
+    sessionId: string,
+    requestId: string,
+    body: V2PermissionReplyBody,
+  ): Promise<{ alreadyResolved: boolean }>
   getEventStreamUrl(): string
 }
 
-export function createApiClient(
-  settings: ConnectionSettings,
-  fetchImpl: FetchLike = defaultFetch,
-): OpenCodeClient {
+export function createApiClient(settings: ConnectionSettings, fetchImpl: FetchLike = defaultFetch): OpenCodeClient {
   const base = normalizeBaseUrl(settings.serverUrl)
   const headers = buildHeaders(settings)
 
@@ -335,7 +334,7 @@ export function createApiClient(
       res = await fetchImpl(`${base}${path}`, init)
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error)
-      throw new ApiError(`ネットワークエラー: ${detail}`, 0)
+      throw new ApiError(`Network error: ${detail}`, 0)
     }
     if (res.status === 204) return undefined as T
     const json = await readJson(res)

@@ -3,9 +3,7 @@
  * Produces plain data that React renders as elements (never HTML strings).
  */
 
-export type MdBlock =
-  | { type: 'text'; text: string }
-  | { type: 'code'; lang: string; code: string; closed: boolean }
+export type MdBlock = { type: 'text'; text: string } | { type: 'code'; lang: string; code: string; closed: boolean }
 
 export type MdInline =
   | { type: 'text'; text: string }
@@ -58,7 +56,8 @@ export function isSafeHref(href: string): boolean {
   return /^(https?:|mailto:)/i.test(href.trim())
 }
 
-const INLINE_RE = /(`+)([\s\S]*?[^`])\1(?!`)|\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])/g
+const INLINE_RE =
+  /(`+)([\s\S]*?[^`])\1(?!`)|\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])/g
 
 /** Parses inline code, **bold**, [links](url) and bare URLs. */
 export function parseInline(text: string): MdInline[] {

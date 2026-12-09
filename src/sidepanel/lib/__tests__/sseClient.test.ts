@@ -150,7 +150,10 @@ describe('normalizeV2Event', () => {
   })
 
   it('maps execution lifecycle', () => {
-    expect(normalizeV2Event(ev('session.execution.started', { sessionID: 's1' }))).toEqual({ kind: 'busy', sessionID: 's1' })
+    expect(normalizeV2Event(ev('session.execution.started', { sessionID: 's1' }))).toEqual({
+      kind: 'busy',
+      sessionID: 's1',
+    })
     expect(normalizeV2Event(ev('session.execution.succeeded', { sessionID: 's1' }))).toEqual({
       kind: 'idle',
       sessionID: 's1',
@@ -167,15 +170,25 @@ describe('normalizeV2Event', () => {
 
   it('maps text delta / ended', () => {
     expect(
-      normalizeV2Event(ev('session.text.delta', { sessionID: 's1', assistantMessageID: 'm1', ordinal: 0, delta: 'He' })),
+      normalizeV2Event(
+        ev('session.text.delta', { sessionID: 's1', assistantMessageID: 'm1', ordinal: 0, delta: 'He' }),
+      ),
     ).toEqual({ kind: 'text-delta', sessionID: 's1', messageID: 'm1', ordinal: 0, delta: 'He' })
     expect(
-      normalizeV2Event(ev('session.text.ended', { sessionID: 's1', assistantMessageID: 'm1', ordinal: 2, text: 'Hello' })),
+      normalizeV2Event(
+        ev('session.text.ended', { sessionID: 's1', assistantMessageID: 'm1', ordinal: 2, text: 'Hello' }),
+      ),
     ).toEqual({ kind: 'text-ended', sessionID: 's1', messageID: 'm1', ordinal: 2, text: 'Hello' })
   })
 
   it('maps step / tool / inbox events to message-updated, ignoring high-frequency tool input', () => {
-    for (const type of ['session.step.ended', 'session.tool.called', 'session.tool.success', 'session.tool.failed', 'session.inbox.delivered']) {
+    for (const type of [
+      'session.step.ended',
+      'session.tool.called',
+      'session.tool.success',
+      'session.tool.failed',
+      'session.inbox.delivered',
+    ]) {
       expect(normalizeV2Event(ev(type, { sessionID: 's1' }))).toEqual({ kind: 'message-updated', sessionID: 's1' })
     }
     expect(normalizeV2Event(ev('session.tool.input.delta', { sessionID: 's1' }))).toBeNull()
@@ -189,7 +202,9 @@ describe('normalizeV2Event', () => {
 
   it('maps permission.asked to a full request', () => {
     expect(
-      normalizeV2Event(ev('permission.asked', { id: 'per_1', sessionID: 's1', action: 'bash', resources: ['ls'], message: 'run ls' })),
+      normalizeV2Event(
+        ev('permission.asked', { id: 'per_1', sessionID: 's1', action: 'bash', resources: ['ls'], message: 'run ls' }),
+      ),
     ).toEqual({
       kind: 'permission-asked',
       request: { id: 'per_1', sessionID: 's1', action: 'bash', resources: ['ls'], message: 'run ls' },
@@ -226,12 +241,16 @@ describe('normalizeV2Event', () => {
     expect(normalizeV2Event(ev('permission.asked', { sessionID: 's1', action: 'x' }))).toBeNull()
     expect(normalizeV2Event(ev('permission.asked', { id: 'p', action: 'x' }))).toBeNull()
     expect(
-      normalizeV2Event(ev('permission.asked', { id: 'p', sessionID: 's1', resources: 'ls', save: null, source: { type: 'x' } })),
+      normalizeV2Event(
+        ev('permission.asked', { id: 'p', sessionID: 's1', resources: 'ls', save: null, source: { type: 'x' } }),
+      ),
     ).toEqual({ kind: 'permission-asked', request: { id: 'p', sessionID: 's1', action: 'permission', resources: [] } })
   })
 
   it('maps permission.replied (requestID, reply)', () => {
-    expect(normalizeV2Event(ev('permission.replied', { sessionID: 's1', requestID: 'per_1', reply: 'always' }))).toEqual({
+    expect(
+      normalizeV2Event(ev('permission.replied', { sessionID: 's1', requestID: 'per_1', reply: 'always' })),
+    ).toEqual({
       kind: 'permission-replied',
       sessionID: 's1',
       requestID: 'per_1',
@@ -260,6 +279,9 @@ describe('normalizeV2Event (V1-shaped payloads)', () => {
   })
 
   it('maps the V2 session.idle event using data.sessionID', () => {
-    expect(normalizeV2Event({ id: 'e', type: 'session.idle', data: { sessionID: 'a' } })).toEqual({ kind: 'idle', sessionID: 'a' })
+    expect(normalizeV2Event({ id: 'e', type: 'session.idle', data: { sessionID: 'a' } })).toEqual({
+      kind: 'idle',
+      sessionID: 'a',
+    })
   })
 })
