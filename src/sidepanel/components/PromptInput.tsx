@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ContextMode, NormalizedCommand } from '../../types/opencode'
 import type { ContextPrefs } from '../hooks/useSettings'
 import { filterCommands, getSlashQuery, parseSlashCommand } from '../lib/slashCommand'
@@ -53,9 +53,11 @@ export function PromptInput({
   const popupOpen = !locked && !popupDismissed && suggestions.length > 0
   const command = parseSlashCommand(text, commands.length > 0 ? commands : undefined)
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset the highlight whenever the query changes
   useEffect(() => setActiveIndex(0), [query])
 
   // Auto-grow the textarea.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure whenever the text changes
   useEffect(() => {
     const el = textareaRef.current
     if (!el) return
@@ -118,15 +120,15 @@ export function PromptInput({
   }
 
   const hint = command
-    ? `/${command.name} をコマンドとして実行（ページ内容は添付されません）`
-    : 'Enter で送信 · Shift+Enter で改行 · / でコマンド'
+    ? `Run /${command.name} as a command (page content is not attached)`
+    : 'Enter to send · Shift+Enter for newline · / for commands'
 
   return (
     <div className={styles.wrap}>
       {(contextError || sendError) && (
         <div className={styles.error} role="alert">
           <span>{contextError ?? sendError}</span>
-          <button type="button" className={styles.dismiss} onClick={onClearErrors} aria-label="エラーを閉じる">
+          <button type="button" className={styles.dismiss} onClick={onClearErrors} aria-label="Dismiss errors">
             ✕
           </button>
         </div>
@@ -137,11 +139,12 @@ export function PromptInput({
           <input
             type="checkbox"
             role="switch"
+            aria-checked={contextPrefs.attachPage}
             checked={contextPrefs.attachPage}
             onChange={(e) => onContextPrefsChange({ ...contextPrefs, attachPage: e.target.checked })}
           />
           <span className={styles.track} aria-hidden="true" />
-          ページ内容を添付
+          Attach page content
         </label>
         <label className={`${styles.check} ${contextPrefs.attachPage ? '' : styles.muted}`}>
           <input
@@ -150,16 +153,19 @@ export function PromptInput({
             disabled={!contextPrefs.attachPage}
             onChange={(e) => onContextPrefsChange({ ...contextPrefs, selectionOnly: e.target.checked })}
           />
-          選択テキストのみ
+          Selected text only
         </label>
       </div>
 
       <div className={`${styles.box} ${locked ? styles.locked : ''}`}>
         {popupOpen && (
-          <ul className={styles.popup} role="listbox" id={listId} aria-label="コマンド候補">
+          // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: custom autocomplete popup; focus stays in the textarea
+          <ul className={styles.popup} role="listbox" id={listId} aria-label="Command suggestions">
             {suggestions.map((c, i) => (
+              // biome-ignore lint/a11y/useFocusableInteractive: focus stays in the textarea (mouse and keyboard selection)
               <li
                 key={c.name}
+                // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: option of the custom autocomplete listbox
                 role="option"
                 aria-selected={i === activeIndex}
                 className={i === activeIndex ? styles.active : undefined}
@@ -175,6 +181,7 @@ export function PromptInput({
             ))}
           </ul>
         )}
+        {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-expanded/aria-controls describe the autocomplete popup */}
         <textarea
           ref={textareaRef}
           className={styles.textarea}
@@ -187,8 +194,14 @@ export function PromptInput({
           readOnly={locked}
           disabled={disabled}
           rows={2}
-          placeholder={disabled ? 'サーバーに接続してください' : locked ? '応答を待っています…' : 'このページについて質問…  (/ でコマンド)'}
-          aria-label="プロンプト"
+          placeholder={
+            disabled
+              ? 'Connect to a server first'
+              : locked
+                ? 'Waiting for the response…'
+                : 'Ask about this page…  (/ for commands)'
+          }
+          aria-label="Prompt"
           aria-controls={popupOpen ? listId : undefined}
           aria-expanded={popupOpen}
           aria-autocomplete="list"
@@ -198,7 +211,7 @@ export function PromptInput({
           {busy ? (
             <button type="button" className={`${styles.button} ${styles.stop}`} onClick={onInterrupt}>
               <span className={styles.stopIcon} aria-hidden="true" />
-              停止
+              Stop
             </button>
           ) : (
             <button
@@ -207,7 +220,7 @@ export function PromptInput({
               onClick={() => void submit()}
               disabled={disabled || sending || !text.trim()}
             >
-              {sending ? '送信中…' : '送信'}
+              {sending ? 'Sending…' : 'Send'}
             </button>
           )}
         </div>

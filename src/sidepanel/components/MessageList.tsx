@@ -33,12 +33,14 @@ export function MessageList({ messages, loading, busy, sessionId, emptyHint }: P
   }
 
   // Always jump to bottom when switching sessions.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: sessionId is the intentional trigger
   useEffect(() => {
     stickToBottom.current = true
     setShowJump(false)
   }, [sessionId])
 
   // Follow new content only while the user is at (or near) the bottom.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: messages/busy are the intentional triggers
   useLayoutEffect(() => {
     if (stickToBottom.current) scrollToBottom()
   }, [messages, busy])
@@ -49,19 +51,19 @@ export function MessageList({ messages, loading, busy, sessionId, emptyHint }: P
     <div className={styles.wrap}>
       <div ref={ref} className={styles.list} onScroll={onScroll} role="log" aria-live="polite" aria-busy={busy}>
         {messages.length === 0 ? (
-          <div className={styles.empty}>{loading ? '読み込み中…' : emptyHint}</div>
+          <div className={styles.empty}>{loading ? 'Loading…' : emptyHint}</div>
         ) : (
           messages.map((m) => <MessageItem key={m.id} message={m} />)
         )}
         {busy && !lastIsAssistantStreaming && (
           <div className={styles.working}>
             <span className={styles.spinner} aria-hidden="true" />
-            応答を生成中…
+            Generating response…
           </div>
         )}
       </div>
       {showJump && (
-        <button type="button" className={styles.jump} onClick={() => scrollToBottom(true)} aria-label="最新へ移動">
+        <button type="button" className={styles.jump} onClick={() => scrollToBottom(true)} aria-label="Jump to latest">
           ↓
         </button>
       )}

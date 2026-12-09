@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { NormalizedMessage } from '../../../types/opencode'
-import { messageText, reconcilePending, type PendingSend } from '../optimistic'
+import { messageText, type PendingSend, reconcilePending } from '../optimistic'
 
 const userMsg = (id: string, text: string, createdAt: number): NormalizedMessage => ({
   id,
@@ -16,7 +16,13 @@ const assistantMsg = (id: string, text: string, createdAt: number): NormalizedMe
   parts: [{ type: 'text', text }],
 })
 
-const pending = (localId: string, text: string, createdAt: number, knownIds: string[] = [], serverId?: string): PendingSend => ({
+const pending = (
+  localId: string,
+  text: string,
+  createdAt: number,
+  knownIds: string[] = [],
+  serverId?: string,
+): PendingSend => ({
   message: { ...userMsg(localId, text, createdAt), pending: true },
   matchText: text,
   knownIds: new Set(knownIds),
@@ -69,7 +75,10 @@ describe('reconcilePending', () => {
 
   it('ignores assistant messages and other pending (client-side) messages', () => {
     const p = pending('local-1', 'hello', 10)
-    const fetched: NormalizedMessage[] = [assistantMsg('a1', 'hello', 11), { ...userMsg('x', 'hello', 12), pending: true }]
+    const fetched: NormalizedMessage[] = [
+      assistantMsg('a1', 'hello', 11),
+      { ...userMsg('x', 'hello', 12), pending: true },
+    ]
     expect(ids(reconcilePending([p], fetched))).toEqual(['local-1'])
   })
 
@@ -84,7 +93,11 @@ describe('messageText', () => {
       id: 'm',
       role: 'user',
       createdAt: 0,
-      parts: [{ type: 'text', text: ' a ' }, { type: 'reasoning', text: 'r' }, { type: 'text', text: 'b ' }],
+      parts: [
+        { type: 'text', text: ' a ' },
+        { type: 'reasoning', text: 'r' },
+        { type: 'text', text: 'b ' },
+      ],
     }
     expect(messageText(m)).toBe('a \nb')
   })

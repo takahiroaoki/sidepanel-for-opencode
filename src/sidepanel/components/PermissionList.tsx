@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { type FormEvent, useId, useState } from 'react'
 import type { PermissionDecision, V2PermissionRequest } from '../../types/opencode'
 import styles from './PermissionList.module.css'
 
@@ -13,9 +13,9 @@ interface Props {
 export function PermissionList({ permissions, replying, errors, currentSessionId, onReply }: Props) {
   if (permissions.length === 0) return null
   return (
-    <section className={styles.wrap} aria-label="権限の承認待ち">
+    <section className={styles.wrap} aria-label="Pending permission requests">
       <div className={styles.title}>
-        権限の承認待ち <span className={styles.count}>{permissions.length}</span>
+        Pending permission requests <span className={styles.count}>{permissions.length}</span>
       </div>
       <ul className={styles.list}>
         {permissions.map((request) => (
@@ -62,10 +62,10 @@ function PermissionCard({ request, busy, error, currentSessionId, onReply }: Car
         <strong className={styles.action}>{request.action}</strong>
         {otherSession && (
           <span className={styles.origin} title={`sessionID: ${request.sessionID}`}>
-            子セッション / 別セッション (…{request.sessionID.slice(-8)})
+            Child session / other session (…{request.sessionID.slice(-8)})
           </span>
         )}
-        {busy && <span className={styles.sending}>送信中…</span>}
+        {busy && <span className={styles.sending}>Sending…</span>}
       </header>
 
       {request.message && <p className={styles.message}>{request.message}</p>}
@@ -82,7 +82,7 @@ function PermissionCard({ request, busy, error, currentSessionId, onReply }: Car
 
       {canAlways && (
         <p className={styles.note}>
-          「常に許可」で保存: <code>{saveText}</code>
+          “Always allow” will save: <code>{saveText}</code>
         </p>
       )}
 
@@ -94,17 +94,17 @@ function PermissionCard({ request, busy, error, currentSessionId, onReply }: Car
 
       <div className={styles.actions}>
         <button type="button" className={styles.primary} disabled={busy} onClick={() => onReply(request, 'once')}>
-          1回許可
+          Allow once
         </button>
         {canAlways && (
           <button
             type="button"
             className={styles.secondary}
             disabled={busy}
-            title={`次のパターンを常に許可: ${saveText}`}
+            title={`Always allow this pattern: ${saveText}`}
             onClick={() => onReply(request, 'always')}
           >
-            常に許可
+            Always allow
           </button>
         )}
         <button
@@ -114,25 +114,25 @@ function PermissionCard({ request, busy, error, currentSessionId, onReply }: Car
           aria-expanded={rejecting}
           onClick={() => setRejecting((v) => !v)}
         >
-          拒否…
+          Reject…
         </button>
       </div>
 
       {rejecting && (
         <form className={styles.reject} onSubmit={submitReject}>
           <label htmlFor={reasonId} className={styles.srOnly}>
-            拒否の理由（任意）
+            Reason for rejecting (optional)
           </label>
           <input
             id={reasonId}
             type="text"
             value={reason}
             disabled={busy}
-            placeholder="理由（任意・AI に伝わります）"
+            placeholder="Reason (optional; shared with the AI)"
             onChange={(e) => setReason(e.target.value)}
           />
           <button type="submit" className={styles.danger} disabled={busy}>
-            拒否する
+            Reject
           </button>
         </form>
       )}

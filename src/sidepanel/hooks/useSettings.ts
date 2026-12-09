@@ -9,9 +9,9 @@ export const DEFAULT_SETTINGS: ConnectionSettings = {
 }
 
 export interface ContextPrefs {
-  /** 「ページ内容を添付」 */
+  /** “Attach page content” */
   attachPage: boolean
-  /** 「選択テキストのみ添付」 */
+  /** “Selected text only” */
   selectionOnly: boolean
 }
 
@@ -46,7 +46,9 @@ async function storageRemove(key: string): Promise<void> {
  * dropped from storage on the next save.
  */
 export function sanitizeSettings(value: unknown): ConnectionSettings {
-  const v = (typeof value === 'object' && value !== null ? value : {}) as Partial<Record<keyof ConnectionSettings, unknown>>
+  const v = (typeof value === 'object' && value !== null ? value : {}) as Partial<
+    Record<keyof ConnectionSettings, unknown>
+  >
   const max = Number(v.maxContextLength)
   return {
     serverUrl: typeof v.serverUrl === 'string' && v.serverUrl.trim() ? v.serverUrl.trim() : DEFAULT_SETTINGS.serverUrl,

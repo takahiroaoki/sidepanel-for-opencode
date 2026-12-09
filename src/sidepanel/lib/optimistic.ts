@@ -35,7 +35,10 @@ export function messageText(message: NormalizedMessage): string {
  * Pending sends are processed oldest first, so with identical texts sent
  * twice and only one delivered, exactly one pending send is confirmed.
  */
-export function reconcilePending(pending: readonly PendingSend[], fetched: readonly NormalizedMessage[]): PendingSend[] {
+export function reconcilePending(
+  pending: readonly PendingSend[],
+  fetched: readonly NormalizedMessage[],
+): PendingSend[] {
   const consumed = new Set<string>()
   const confirmed = new Set<PendingSend>()
   const fetchedIds = new Set(fetched.map((m) => m.id))

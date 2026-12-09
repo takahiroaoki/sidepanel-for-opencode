@@ -12,12 +12,12 @@ import type {
   V2PermissionRequest,
 } from '../../types/opencode'
 import { connectAndDetect, createApiClient, type OpenCodeClient } from '../lib/apiClient'
+import { type PendingSend, reconcilePending } from '../lib/optimistic'
 import { buildPromptWithContext, getActivePageContext, PageContextError } from '../lib/pageContext'
-import { reconcilePending, type PendingSend } from '../lib/optimistic'
 import { PermissionTracker, upsertPermission } from '../lib/permission'
 import { parseSlashCommand } from '../lib/slashCommand'
 import { normalizeV2Event } from '../lib/sseClient'
-import { useSSE, type SSEStatus } from './useSSE'
+import { type SSEStatus, useSSE } from './useSSE'
 
 /** Streaming text keyed by assistant message ID, then content ordinal. */
 type StreamMap = Record<string, { createdAt: number; texts: Record<number, string> }>
@@ -27,7 +27,7 @@ const POLL_INTERVAL_MS = 3000
 
 const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
-const omitKey = <T,>(record: Record<string, T>, key: string): Record<string, T> => {
+const omitKey = <T>(record: Record<string, T>, key: string): Record<string, T> => {
   if (!(key in record)) return record
   const next = { ...record }
   delete next[key]
@@ -54,7 +54,12 @@ export function mergeStream(message: NormalizedMessage, texts: Record<number, st
   return { ...message, parts, streaming: true }
 }
 
-export function useOpenCode(settings: ConnectionSettings, sessionId: string | null, setSessionId: (id: string | null) => void, enabled: boolean) {
+export function useOpenCode(
+  settings: ConnectionSettings,
+  sessionId: string | null,
+  setSessionId: (id: string | null) => void,
+  enabled: boolean,
+) {
   const [connection, setConnection] = useState<ConnectionState>({ status: 'idle' })
   const [client, setClient] = useState<OpenCodeClient | null>(null)
   const [sessions, setSessions] = useState<NormalizedSession[]>([])
@@ -99,6 +104,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
   const permissionTracker = useRef(new PermissionTracker())
 
   // ------------------------------------------------------------------ connect
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reconnectNonce is the manual reconnect trigger
   useEffect(() => {
     if (!enabled) return
     let cancelled = false
@@ -133,7 +139,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
       const current = latest.current.sessionId
       if (!current || !list.some((s) => s.id === current)) setSessionId(list[0]?.id ?? null)
     } catch (error) {
-      if (seq === sessionReqRef.current) setListError(`セッション一覧の取得に失敗しました: ${errorText(error)}`)
+      if (seq === sessionReqRef.current) setListError(`Failed to load sessions: ${errorText(error)}`)
     } finally {
       if (seq === sessionReqRef.current) setSessionsLoading(false)
     }
@@ -166,7 +172,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
       setListError(null)
       return created
     } catch (error) {
-      setListError(`セッションの作成に失敗しました: ${errorText(error)}`)
+      setListError(`Failed to create session: ${errorText(error)}`)
       return null
     }
   }, [setSessionId])
@@ -193,7 +199,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
         return next
       })
     } catch (error) {
-      if (seq === messageRequestSeq.current) setListError(`メッセージの取得に失敗しました: ${errorText(error)}`)
+      if (seq === messageRequestSeq.current) setListError(`Failed to load messages: ${errorText(error)}`)
     }
   }, [])
 
@@ -223,7 +229,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
     client
       .isSessionActive(sessionId)
       .then((active) => !cancelled && active && setBusy(true))
-      .catch(() => { })
+      .catch(() => {})
     return () => {
       cancelled = true
     }
@@ -263,6 +269,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
   }, [])
 
   // Connect / location change: (re)load pending requests.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: currentDirectory is a trigger to reload on location change
   useEffect(() => {
     if (client) {
       void loadPermissions()
@@ -295,7 +302,10 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
         if (decision === 'always' || decision === 'reject') void loadPermissions()
         return true
       } catch (error) {
-        setPermissionErrors((prev) => ({ ...prev, [request.id]: `権限への応答に失敗しました: ${errorText(error)}` }))
+        setPermissionErrors((prev) => ({
+          ...prev,
+          [request.id]: `Failed to respond to permission request: ${errorText(error)}`,
+        }))
         return false
       } finally {
         replyingRef.current.delete(request.id)
@@ -335,7 +345,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
           break
         case 'idle':
           setBusy(false)
-          if (event.outcome === 'failed' && event.error) setSendError(`実行に失敗しました: ${event.error}`)
+          if (event.outcome === 'failed' && event.error) setSendError(`Run failed: ${event.error}`)
           scheduleRefetch({ clearStreams: true, immediate: true })
           scheduleSessionsReload()
           break
@@ -382,7 +392,11 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
     },
     onHttpError: (status) => {
       if (status === 401) {
-        setConnection({ status: 'error', errorKind: 'auth', errorMessage: 'イベントストリームの認証に失敗しました（401）。' })
+        setConnection({
+          status: 'error',
+          errorKind: 'auth',
+          errorMessage: 'Event stream authentication failed (401).',
+        })
       }
     },
   })
@@ -400,7 +414,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
             scheduleRefetch({ clearStreams: true, immediate: true })
           }
         })
-        .catch(() => { })
+        .catch(() => {})
     }, POLL_INTERVAL_MS)
     return () => clearInterval(timer)
   }, [busy, client, sessionId, sseStatus, loadMessages, scheduleRefetch])
@@ -437,7 +451,9 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
             const context = await getActivePageContext(settings.maxContextLength)
             payload = buildPromptWithContext(text, context, mode)
           } catch (error) {
-            setContextError(error instanceof PageContextError ? error.message : `ページ内容の取得に失敗しました: ${errorText(error)}`)
+            setContextError(
+              error instanceof PageContextError ? error.message : `Failed to read page content: ${errorText(error)}`,
+            )
             return false
           }
         }
@@ -445,7 +461,13 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
         const shownText = command ? text : payload
         const localId = `local-${++localSeq.current}-${Date.now()}`
         const pendingSend: PendingSend = {
-          message: { id: localId, role: 'user', createdAt: Date.now(), parts: [{ type: 'text', text: shownText }], pending: true },
+          message: {
+            id: localId,
+            role: 'user',
+            createdAt: Date.now(),
+            parts: [{ type: 'text', text: shownText }],
+            pending: true,
+          },
           matchText: shownText.trim(),
           // Snapshot of messages already shown for this session: these can never confirm this send.
           knownIds: new Set(latest.current.sessionId === id ? latest.current.messages.map((m) => m.id) : []),
@@ -465,7 +487,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
         } catch (error) {
           removePending()
           setBusy(false)
-          setSendError(`${command ? 'コマンド' : 'プロンプト'}の送信に失敗しました: ${errorText(error)}`)
+          setSendError(`Failed to send ${command ? 'command' : 'prompt'}: ${errorText(error)}`)
           return false
         }
         if (command) {
@@ -487,7 +509,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
     try {
       await c.interrupt(id)
     } catch (error) {
-      setSendError(`中断に失敗しました: ${errorText(error)}`)
+      setSendError(`Failed to abort: ${errorText(error)}`)
       return
     }
     // Resync in case the `session.execution.interrupted` event is missed (e.g. SSE down).

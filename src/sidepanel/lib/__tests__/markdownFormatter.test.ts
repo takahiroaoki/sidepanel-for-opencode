@@ -12,7 +12,9 @@ describe('parseMarkdownBlocks', () => {
   })
 
   it('treats an unclosed fence (streaming) as code to the end', () => {
-    expect(parseMarkdownBlocks('```py\nprint(1)')).toEqual([{ type: 'code', lang: 'py', code: 'print(1)', closed: false }])
+    expect(parseMarkdownBlocks('```py\nprint(1)')).toEqual([
+      { type: 'code', lang: 'py', code: 'print(1)', closed: false },
+    ])
   })
 
   it('requires the closing fence to be at least as long', () => {
@@ -21,7 +23,9 @@ describe('parseMarkdownBlocks', () => {
   })
 
   it('keeps HTML as plain text', () => {
-    expect(parseMarkdownBlocks('<img src=x onerror=alert(1)>')).toEqual([{ type: 'text', text: '<img src=x onerror=alert(1)>' }])
+    expect(parseMarkdownBlocks('<img src=x onerror=alert(1)>')).toEqual([
+      { type: 'text', text: '<img src=x onerror=alert(1)>' },
+    ])
   })
 })
 

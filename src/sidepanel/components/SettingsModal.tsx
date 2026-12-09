@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 import type { ConnectionSettings } from '../../types/opencode'
 import { DEFAULT_SETTINGS } from '../hooks/useSettings'
 import styles from './SettingsModal.module.css'
@@ -36,7 +36,7 @@ export function SettingsModal({ open, settings, onSave, onClose }: Props) {
       const url = new URL(draft.serverUrl.trim())
       if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new Error()
     } catch {
-      setError('Server URL は http(s)://host:port の形式で入力してください。')
+      setError('Server URL must be in the form http(s)://host:port.')
       return
     }
     await onSave(draft)
@@ -44,11 +44,17 @@ export function SettingsModal({ open, settings, onSave, onClose }: Props) {
   }
 
   return (
-    <dialog ref={dialogRef} className={styles.dialog} onClose={onClose} onCancel={onClose} aria-labelledby={`${ids.url}-title`}>
+    <dialog
+      ref={dialogRef}
+      className={styles.dialog}
+      onClose={onClose}
+      onCancel={onClose}
+      aria-labelledby={`${ids.url}-title`}
+    >
       <form className={styles.form} onSubmit={submit}>
         <header className={styles.header}>
-          <h2 id={`${ids.url}-title`}>接続設定</h2>
-          <button type="button" className={styles.close} onClick={onClose} aria-label="閉じる">
+          <h2 id={`${ids.url}-title`}>Connection settings</h2>
+          <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
             ✕
           </button>
         </header>
@@ -79,17 +85,17 @@ export function SettingsModal({ open, settings, onSave, onClose }: Props) {
               autoComplete="current-password"
             />
             <button type="button" className={styles.ghost} onClick={() => setShowPassword((v) => !v)}>
-              {showPassword ? '隠す' : '表示'}
+              {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
           <p className={styles.note}>
-            opencode serve の起動ログに表示される <code>server password</code> を入力してください（ユーザー名は <code>opencode</code> 固定）。
-            パスワードはこのブラウザの chrome.storage.local に保存されます。
+            Enter the <code>server password</code> shown in the startup log of opencode serve (the username is always{' '}
+            <code>opencode</code>). The password is stored in this browser's chrome.storage.local.
           </p>
         </div>
 
         <div className={styles.field}>
-          <label htmlFor={ids.max}>コンテキスト最大文字数</label>
+          <label htmlFor={ids.max}>Max context characters</label>
           <input
             id={ids.max}
             type="number"
@@ -99,7 +105,7 @@ export function SettingsModal({ open, settings, onSave, onClose }: Props) {
             value={draft.maxContextLength}
             onChange={(e) => setDraft({ ...draft, maxContextLength: Number(e.target.value) })}
           />
-          <p className={styles.note}>ページ本文・選択テキストはこの文字数で切り詰めます（既定 30,000）。</p>
+          <p className={styles.note}>Page body and selected text are truncated at this length (default 30,000).</p>
         </div>
 
         {error && (
@@ -109,11 +115,15 @@ export function SettingsModal({ open, settings, onSave, onClose }: Props) {
         )}
 
         <footer className={styles.footer}>
-          <button type="button" className={styles.ghost} onClick={() => setDraft({ ...DEFAULT_SETTINGS, password: draft.password })}>
-            既定値に戻す
+          <button
+            type="button"
+            className={styles.ghost}
+            onClick={() => setDraft({ ...DEFAULT_SETTINGS, password: draft.password })}
+          >
+            Reset to defaults
           </button>
           <button type="submit" className={styles.primary}>
-            保存して再接続
+            Save and reconnect
           </button>
         </footer>
       </form>
