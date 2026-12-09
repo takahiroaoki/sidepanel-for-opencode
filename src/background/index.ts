@@ -8,7 +8,7 @@
 function enableOpenOnActionClick(): void {
   chrome.sidePanel
     .setPanelBehavior({ openPanelOnActionClick: true })
-    .catch((error: unknown) => console.error('[opencode-sidepanel] setPanelBehavior failed', error))
+    .catch((error: unknown) => console.error('[sidepanel-for-opencode] setPanelBehavior failed', error))
 }
 
 // Runs on every service worker start-up.

@@ -7,7 +7,7 @@ const version = resolveExtensionVersion(pkg.version, process.env.EXT_VERSION, (m
 
 export default defineManifest({
   manifest_version: 3,
-  name: 'OpenCode SidePanel',
+  name: 'SidePanel for Opencode',
   version,
   description:
     'Send the current page (title, URL, body or selection) to a local OpenCode server session from the Chrome side panel.',
@@ -16,7 +16,7 @@ export default defineManifest({
   // without re-clicking the action (also covers http://localhost / 127.0.0.1 for the API).
   host_permissions: ['http://*/*', 'https://*/*'],
   action: {
-    default_title: 'OpenCode SidePanel',
+    default_title: 'SidePanel for Opencode',
   },
   background: {
     service_worker: 'src/background/index.ts',

@@ -77,7 +77,7 @@ export function useSSE({ url, headers, enabled, onEvent, onReconnect, onHttpErro
         } catch (error) {
           if (signal.aborted) break
           if (error instanceof SSEHttpError) callbacks.current.onHttpError?.(error.status)
-          else console.warn('[opencode-sidepanel] SSE disconnected', error)
+          else console.warn('[sidepanel-for-opencode] SSE disconnected', error)
         }
         if (signal.aborted) break
         attempt += 1

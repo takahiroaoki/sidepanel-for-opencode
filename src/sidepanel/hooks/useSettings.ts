@@ -71,7 +71,7 @@ export function useSettings() {
         const prefs = items[KEY_CONTEXT] as Partial<ContextPrefs> | undefined
         setContextPrefsState({ ...DEFAULT_CONTEXT_PREFS, ...(prefs ?? {}) })
       })
-      .catch((error: unknown) => console.error('[opencode-sidepanel] failed to load settings', error))
+      .catch((error: unknown) => console.error('[sidepanel-for-opencode] failed to load settings', error))
       .finally(() => !cancelled && setLoaded(true))
     return () => {
       cancelled = true
@@ -87,13 +87,13 @@ export function useSettings() {
   const setSessionId = useCallback((id: string | null) => {
     setSessionIdState(id)
     const op = id ? storageSet({ [KEY_SESSION]: id }) : storageRemove(KEY_SESSION)
-    op.catch((error: unknown) => console.error('[opencode-sidepanel] failed to persist session', error))
+    op.catch((error: unknown) => console.error('[sidepanel-for-opencode] failed to persist session', error))
   }, [])
 
   const setContextPrefs = useCallback((next: ContextPrefs) => {
     setContextPrefsState(next)
     storageSet({ [KEY_CONTEXT]: next }).catch((error: unknown) =>
-      console.error('[opencode-sidepanel] failed to persist context prefs', error),
+      console.error('[sidepanel-for-opencode] failed to persist context prefs', error),
     )
   }, [])
 

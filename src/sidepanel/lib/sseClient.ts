@@ -250,10 +250,10 @@ export async function subscribeSSE(url: string, options: SubscribeOptions): Prom
   const reader = res.body.getReader()
   const decoder = new TextDecoder('utf-8')
   const parser = new SSEParser({
-    onInvalid: (raw) => console.warn('[opencode-sidepanel] invalid SSE JSON skipped', raw.slice(0, 200)),
+    onInvalid: (raw) => console.warn('[sidepanel-for-opencode] invalid SSE JSON skipped', raw.slice(0, 200)),
   })
   try {
-    for (;;) {
+    for (; ;) {
       const { done, value } = await reader.read()
       if (done) break
       for (const message of parser.feed(decoder.decode(value, { stream: true }))) options.onMessage(message)

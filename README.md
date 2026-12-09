@@ -20,7 +20,7 @@ npm run typecheck    # 型チェックのみ
 
 ## リリース（GitHub Actions）
 
-`v*` タグを push すると `.github/workflows/release.yml` が typecheck / test / build を行い、`dist/` を zip 化した `opencode-sidepanel-<タグ>.zip` を Actions の成果物と GitHub Release に添付します。
+`v*` タグを push すると `.github/workflows/release.yml` が typecheck / test / build を行い、`dist/` を zip 化した `sidepanel-for-opencode-<タグ>.zip` を Actions の成果物と GitHub Release に添付します。
 
 ```sh
 git tag v0.1.0 && git push origin v0.1.0

@@ -223,7 +223,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
     client
       .isSessionActive(sessionId)
       .then((active) => !cancelled && active && setBusy(true))
-      .catch(() => {})
+      .catch(() => { })
     return () => {
       cancelled = true
     }
@@ -239,7 +239,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
     client
       .listCommands(currentDirectory)
       .then((list) => !cancelled && setCommands(list))
-      .catch((error: unknown) => console.warn('[opencode-sidepanel] failed to list commands', error))
+      .catch((error: unknown) => console.warn('[sidepanel-for-opencode] failed to list commands', error))
     return () => {
       cancelled = true
     }
@@ -258,7 +258,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
       setPermissions((prev) => tracker.reconcile(token, list, prev))
       tracker.settle(token)
     } catch (error) {
-      console.warn('[opencode-sidepanel] failed to list permission requests', error)
+      console.warn('[sidepanel-for-opencode] failed to list permission requests', error)
     }
   }, [])
 
@@ -400,7 +400,7 @@ export function useOpenCode(settings: ConnectionSettings, sessionId: string | nu
             scheduleRefetch({ clearStreams: true, immediate: true })
           }
         })
-        .catch(() => {})
+        .catch(() => { })
     }, POLL_INTERVAL_MS)
     return () => clearInterval(timer)
   }, [busy, client, sessionId, sseStatus, loadMessages, scheduleRefetch])

@@ -54,7 +54,7 @@ jobs:
             label="manual-${SHA::7}"
           fi
           label="${label//\//-}"
-          echo "zip_name=opencode-sidepanel-${label}.zip" >> "$GITHUB_OUTPUT"
+          echo "zip_name=sidepanel-for-opencode-${label}.zip" >> "$GITHUB_OUTPUT"
 
       - name: Build
         env:

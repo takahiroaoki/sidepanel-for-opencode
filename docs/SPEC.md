@@ -1,4 +1,4 @@
-# 仕様書: OpenCode SidePanel Companion (Chrome Extension)
+# 仕様書: SidePanel for Opencode (Chrome Extension)
 
 ## 1. プロジェクト概要
 
@@ -43,7 +43,7 @@ manifest.json（または manifest.ts）に以下を設定すること。
     - http://localhost/*
     - [http://127.0.0.1/](http://127.0.0.1/)*
 - side_panel: { "default_path": "src/sidepanel/index.html" }
-- action: { "default_title": "OpenCode SidePanel" }（アイコンクリックで chrome.sidePanel.open を発火）
+- action: { "default_title": "SidePanel for Opencode" }（アイコンクリックで chrome.sidePanel.open を発火）
 
 ## 4. 機能要件（MVP）
 
