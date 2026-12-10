@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import styles from './App.module.css'
-import { ConnectionBanner } from './components/ConnectionBanner'
-import { Header } from './components/Header'
-import { MessageList } from './components/MessageList'
-import { PermissionList } from './components/PermissionList'
-import { PromptInput } from './components/PromptInput'
-import { SessionBar } from './components/SessionBar'
-import { SettingsModal } from './components/SettingsModal'
-import { useOpenCode } from './hooks/useOpenCode'
-import { useSettings } from './hooks/useSettings'
+import { ConnectionBanner } from './components/ConnectionBanner/ConnectionBanner'
+import { Header } from './components/Header/Header'
+import { MessageList } from './components/MessageList/MessageList'
+import { PermissionList } from './components/PermissionList/PermissionList'
+import { PromptInput } from './components/PromptInput/PromptInput'
+import { SessionBar } from './components/SessionBar/SessionBar'
+import { SettingsModal } from './components/SettingsModal/SettingsModal'
+import { useOpenCode } from './hooks/useOpenCode/useOpenCode'
+import { useSettings } from './hooks/useSettings/useSettings'
 
 export default function App() {
     const { settings, saveSettings, sessionId, setSessionId, contextPrefs, setContextPrefs, loaded } = useSettings()
