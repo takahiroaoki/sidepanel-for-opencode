@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { backoffDelay, type UseSSEOptions, useSSE } from '@/sidepanel/hooks/useSSE'
 import { SSEHttpError, type SubscribeOptions, subscribeSSE } from '@/sidepanel/lib/sseClient'
+import { backoffDelay, type UseSSEOptions, useSSE } from './useSSE'
 
 vi.mock('@/sidepanel/lib/sseClient', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/sidepanel/lib/sseClient')>()

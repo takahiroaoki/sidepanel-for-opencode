@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { Markdown } from '@/sidepanel/components/Markdown'
+import { Markdown } from './Markdown'
 
 describe('Markdown', () => {
     it('renders http(s) links as anchors that open safely in a new tab', () => {

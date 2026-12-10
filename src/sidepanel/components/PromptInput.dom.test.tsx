@@ -2,9 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { contextModeOf, PromptInput } from '@/sidepanel/components/PromptInput'
 import { DEFAULT_CONTEXT_PREFS } from '@/sidepanel/hooks/useSettings'
 import type { NormalizedCommand } from '@/types/opencode'
+import { contextModeOf, PromptInput } from './PromptInput'
 
 const COMMANDS: NormalizedCommand[] = [
     { name: 'review', description: 'Review changes' },

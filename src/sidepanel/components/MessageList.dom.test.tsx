@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MessageList } from '@/sidepanel/components/MessageList'
 import type { NormalizedMessage } from '@/types/opencode'
+import { MessageList } from './MessageList'
 
 const msg = (id: string, text: string, extra: Partial<NormalizedMessage> = {}): NormalizedMessage => ({
     id,

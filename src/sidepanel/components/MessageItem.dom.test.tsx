@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { MessageItem } from '@/sidepanel/components/MessageItem'
 import type { NormalizedMessage, NormalizedPart } from '@/types/opencode'
+import { MessageItem } from './MessageItem'
 
 const message = (parts: NormalizedPart[], extra: Partial<NormalizedMessage> = {}): NormalizedMessage => ({
     id: 'm1',

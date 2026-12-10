@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { PageContext } from '@/types/opencode'
 import {
     buildPromptWithContext,
     compactWhitespace,
@@ -7,8 +8,7 @@ import {
     isRestrictedUrl,
     PageContextError,
     truncateText,
-} from '@/sidepanel/lib/pageContext'
-import type { PageContext } from '@/types/opencode'
+} from './pageContext'
 
 const ctx: PageContext = {
     title: 'Example Page',

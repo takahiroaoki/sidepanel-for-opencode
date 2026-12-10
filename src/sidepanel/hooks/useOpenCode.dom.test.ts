@@ -1,8 +1,6 @@
 import { act, renderHook } from '@testing-library/react'
 import { useCallback, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { mergeStream, useOpenCode } from '@/sidepanel/hooks/useOpenCode'
-import { type SSEStatus, type UseSSEOptions, useSSE } from '@/sidepanel/hooks/useSSE'
 import { connectAndDetect, createApiClient, type OpenCodeClient } from '@/sidepanel/lib/apiClient'
 import { getActivePageContext, PageContextError } from '@/sidepanel/lib/pageContext'
 import type {
@@ -12,6 +10,8 @@ import type {
     NormalizedSession,
     V2PermissionRequest,
 } from '@/types/opencode'
+import { mergeStream, useOpenCode } from './useOpenCode'
+import { type SSEStatus, type UseSSEOptions, useSSE } from './useSSE'
 
 vi.mock('@/sidepanel/lib/apiClient', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/sidepanel/lib/apiClient')>()
@@ -21,7 +21,7 @@ vi.mock('@/sidepanel/lib/pageContext', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/sidepanel/lib/pageContext')>()
     return { ...actual, getActivePageContext: vi.fn() }
 })
-vi.mock('@/sidepanel/hooks/useSSE', () => ({ useSSE: vi.fn() }))
+vi.mock('./useSSE', () => ({ useSSE: vi.fn() }))
 
 // ---------------------------------------------------------------------------
 // Helpers

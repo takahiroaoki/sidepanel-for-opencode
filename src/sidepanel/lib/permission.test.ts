@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { PermissionTracker, reconcilePermissions, upsertPermission } from '@/sidepanel/lib/permission'
 import type { V2PermissionRequest } from '@/types/opencode'
+import { PermissionTracker, reconcilePermissions, upsertPermission } from './permission'
 
 const req = (id: string, extra: Partial<V2PermissionRequest> = {}): V2PermissionRequest => ({
     id,

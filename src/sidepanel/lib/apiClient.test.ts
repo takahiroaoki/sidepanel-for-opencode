@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import type { ConnectionSettings, V2SessionMessage } from '@/types/opencode'
 import {
     ApiError,
     BASIC_AUTH_USERNAME,
@@ -9,8 +10,7 @@ import {
     createApiClient,
     type FetchLike,
     normalizeV2Message,
-} from '@/sidepanel/lib/apiClient'
-import type { ConnectionSettings, V2SessionMessage } from '@/types/opencode'
+} from './apiClient'
 
 const settings: ConnectionSettings = {
     serverUrl: 'http://localhost:4096/',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { messageText, type PendingSend, reconcilePending } from '@/sidepanel/lib/optimistic'
 import type { NormalizedMessage } from '@/types/opencode'
+import { messageText, type PendingSend, reconcilePending } from './optimistic'
 
 const userMsg = (id: string, text: string, createdAt: number): NormalizedMessage => ({
     id,
