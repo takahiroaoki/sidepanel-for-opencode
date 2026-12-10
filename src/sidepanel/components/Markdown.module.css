@@ -1,85 +1,85 @@
 .markdown {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
 }
 
 .text {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .blank {
-  height: 0.6em;
+    height: 0.6em;
 }
 
 .heading {
-  margin-top: 4px;
-  font-weight: 700;
+    margin-top: 4px;
+    font-weight: 700;
 }
 
 .heading[data-level="1"] {
-  font-size: 15px;
+    font-size: 15px;
 }
 
 .heading[data-level="2"] {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 .inlineCode {
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: var(--code-bg);
-  color: var(--code-fg);
-  font-size: 0.92em;
-  border: 1px solid var(--border);
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    font-size: 0.92em;
+    border: 1px solid var(--border);
 }
 
 .link {
-  color: var(--accent);
-  text-decoration: none;
-  overflow-wrap: anywhere;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .link:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .codeBlock {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--code-bg);
-  overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    overflow: hidden;
 }
 
 .codeHeader {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 4px 3px 10px;
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--code-bg) 70%, var(--bg-hover));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px 3px 10px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--code-bg) 70%, var(--bg-hover));
 }
 
 .lang {
-  flex: 1;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--fg-muted);
-  text-transform: lowercase;
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    text-transform: lowercase;
 }
 
 .streaming {
-  color: var(--fg-subtle);
+    color: var(--fg-subtle);
 }
 
 .pre {
-  margin: 0;
-  padding: 8px 10px;
-  overflow-x: auto;
-  font-size: 11.5px;
-  line-height: 1.55;
-  color: var(--code-fg);
-  tab-size: 2;
+    margin: 0;
+    padding: 8px 10px;
+    overflow-x: auto;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--code-fg);
+    tab-size: 2;
 }

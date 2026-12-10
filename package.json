@@ -1,41 +1,41 @@
 {
-  "name": "sidepanel-for-opencode",
-  "private": true,
-  "version": "0.1.0",
-  "description": "Chrome extension (Manifest V3 Side Panel) to chat with a local OpenCode server using the current page as context.",
-  "type": "module",
-  "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
-  },
-  "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc -b --noEmit",
-    "build": "tsc -b --noEmit && vite build",
-    "test": "vitest run",
-    "lint": "biome lint .",
-    "format": "biome format --write .",
-    "format:check": "biome format .",
-    "check": "biome check ."
-  },
-  "dependencies": {
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@crxjs/vite-plugin": "^3.0.0",
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
-    "@types/chrome": "^0.1.37",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.0.1",
-    "jsdom": "^31.0.1",
-    "typescript": "~5.9.3",
-    "vite": "^8.0.0",
-    "vitest": "^5.1.2"
-  }
+    "name": "sidepanel-for-opencode",
+    "private": true,
+    "version": "0.1.0",
+    "description": "Chrome extension (Manifest V3 Side Panel) to chat with a local OpenCode server using the current page as context.",
+    "type": "module",
+    "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "typecheck": "tsc -b --noEmit",
+        "build": "tsc -b --noEmit && vite build",
+        "test": "vitest run",
+        "lint": "biome lint .",
+        "format": "biome format --write .",
+        "format:check": "biome format .",
+        "check": "biome check ."
+    },
+    "dependencies": {
+        "react": "^19.2.4",
+        "react-dom": "^19.2.4"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.10",
+        "@crxjs/vite-plugin": "^3.0.0",
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/jest-dom": "^8.0.0",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.14",
+        "@types/chrome": "^0.1.37",
+        "@types/node": "^24.0.0",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "@vitejs/plugin-react": "^6.0.1",
+        "jsdom": "^31.0.1",
+        "typescript": "~5.9.3",
+        "vite": "^8.0.0",
+        "vitest": "^5.1.2"
+    }
 }

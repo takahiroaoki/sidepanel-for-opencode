@@ -1,79 +1,79 @@
 .bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
 }
 
 .select {
-  flex: 1;
-  min-width: 0;
-  height: 28px;
-  padding: 0 24px 0 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-elev);
-  font-size: 12px;
-  text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 24px 0 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    font-size: 12px;
+    text-overflow: ellipsis;
 }
 
 .select:hover:not(:disabled) {
-  border-color: var(--border-strong);
+    border-color: var(--border-strong);
 }
 
 .select:disabled {
-  opacity: 0.6;
+    opacity: 0.6;
 }
 
 .icon,
 .create {
-  height: 28px;
-  border-radius: var(--radius);
-  flex-shrink: 0;
+    height: 28px;
+    border-radius: var(--radius);
+    flex-shrink: 0;
 }
 
 .icon {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-  color: var(--fg-muted);
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--fg-muted);
 }
 
 .icon:hover:not(:disabled) {
-  color: var(--fg);
-  border-color: var(--border-strong);
+    color: var(--fg);
+    border-color: var(--border-strong);
 }
 
 .spinning svg {
-  animation: spin 0.8s linear infinite;
+    animation: spin 0.8s linear infinite;
 }
 
 .create {
-  padding: 0 10px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
+    padding: 0 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .create:hover:not(:disabled) {
-  background: var(--accent);
-  color: var(--accent-fg);
+    background: var(--accent);
+    color: var(--accent-fg);
 }
 
 .icon:disabled,
 .create:disabled {
-  opacity: 0.5;
+    opacity: 0.5;
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+    to {
+        transform: rotate(360deg);
+    }
 }
