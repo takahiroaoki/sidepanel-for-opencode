@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { installDialogPolyfill } from '../../../test/dialog'
-import type { ConnectionSettings } from '../../../types/opencode'
-import { DEFAULT_SETTINGS } from '../../hooks/useSettings'
-import { SettingsModal } from '../SettingsModal'
+import { SettingsModal } from '@/sidepanel/components/SettingsModal'
+import { DEFAULT_SETTINGS } from '@/sidepanel/hooks/useSettings'
+import { installDialogPolyfill } from '@/test/dialog'
+import type { ConnectionSettings } from '@/types/opencode'
 
 const SETTINGS: ConnectionSettings = { serverUrl: 'http://localhost:4096', password: 'secret', maxContextLength: 20000 }
 

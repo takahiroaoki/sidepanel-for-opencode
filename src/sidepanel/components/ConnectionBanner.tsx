@@ -1,4 +1,4 @@
-import type { ConnectionState } from '../../types/opencode'
+import type { ConnectionState } from '@/types/opencode'
 import styles from './ConnectionBanner.module.css'
 import { CopyButton } from './CopyButton'
 

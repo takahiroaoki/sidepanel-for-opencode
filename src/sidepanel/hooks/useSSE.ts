@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { SSEHttpError, subscribeSSE } from '../lib/sseClient'
+import { SSEHttpError, subscribeSSE } from '@/sidepanel/lib/sseClient'
 
 export type SSEStatus = 'idle' | 'connecting' | 'open' | 'retrying'
 

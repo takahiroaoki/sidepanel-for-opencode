@@ -1,4 +1,4 @@
-import type { NormalizedSession } from '../../types/opencode'
+import type { NormalizedSession } from '@/types/opencode'
 import styles from './SessionBar.module.css'
 
 interface Props {

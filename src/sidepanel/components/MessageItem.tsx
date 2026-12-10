@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import type { NormalizedMessage, NormalizedPart } from '../../types/opencode'
+import type { NormalizedMessage, NormalizedPart } from '@/types/opencode'
 import { Markdown } from './Markdown'
 import styles from './MessageItem.module.css'
 

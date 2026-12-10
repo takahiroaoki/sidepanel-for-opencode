@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_SETTINGS, sanitizeSettings } from '../useSettings'
+import { DEFAULT_SETTINGS, sanitizeSettings } from '@/sidepanel/hooks/useSettings'
 
 describe('sanitizeSettings', () => {
     it('has no username in defaults', () => {

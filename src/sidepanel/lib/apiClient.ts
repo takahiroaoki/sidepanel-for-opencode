@@ -21,7 +21,7 @@ import type {
     V2SessionMessage,
     V2SessionsResponse,
     V2ToolContent,
-} from '../../types/opencode'
+} from '@/types/opencode'
 import { parsePermissionRequest } from './permission'
 import { normalizeCommandName } from './slashCommand'
 

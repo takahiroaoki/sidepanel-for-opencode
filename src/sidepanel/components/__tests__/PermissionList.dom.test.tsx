@@ -2,8 +2,8 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import type { V2PermissionRequest } from '../../../types/opencode'
-import { PermissionList } from '../PermissionList'
+import { PermissionList } from '@/sidepanel/components/PermissionList'
+import type { V2PermissionRequest } from '@/types/opencode'
 
 const request = (id: string, extra: Partial<V2PermissionRequest> = {}): V2PermissionRequest => ({
     id,

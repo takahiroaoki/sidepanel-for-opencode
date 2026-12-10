@@ -1,5 +1,5 @@
 import { type FormEvent, useId, useState } from 'react'
-import type { PermissionDecision, V2PermissionRequest } from '../../types/opencode'
+import type { PermissionDecision, V2PermissionRequest } from '@/types/opencode'
 import styles from './PermissionList.module.css'
 
 interface Props {

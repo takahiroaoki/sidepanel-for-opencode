@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filterCommands, getSlashQuery, normalizeCommandName, parseSlashCommand } from '../slashCommand'
+import { filterCommands, getSlashQuery, normalizeCommandName, parseSlashCommand } from '@/sidepanel/lib/slashCommand'
 
 describe('parseSlashCommand', () => {
     it('parses a bare command', () => {

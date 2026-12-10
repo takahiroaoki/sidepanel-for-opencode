@@ -2,9 +2,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ConnectionErrorKind, ConnectionState } from '../../../types/opencode'
-import { buildServeCommand, ConnectionBanner, extensionOrigin } from '../ConnectionBanner'
-import { CopyButton } from '../CopyButton'
+import { buildServeCommand, ConnectionBanner, extensionOrigin } from '@/sidepanel/components/ConnectionBanner'
+import { CopyButton } from '@/sidepanel/components/CopyButton'
+import type { ConnectionErrorKind, ConnectionState } from '@/types/opencode'
 
 function renderBanner(overrides: Partial<ComponentProps<typeof ConnectionBanner>> = {}) {
     const props: ComponentProps<typeof ConnectionBanner> = {

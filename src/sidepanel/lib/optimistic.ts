@@ -1,4 +1,4 @@
-import type { NormalizedMessage, NormalizedPart } from '../../types/opencode'
+import type { NormalizedMessage, NormalizedPart } from '@/types/opencode'
 
 /**
  * A client-side "sending…" user message waiting to be confirmed by the server.

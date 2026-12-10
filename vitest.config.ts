@@ -4,6 +4,9 @@ import { defineConfig } from 'vitest/config'
 // - `*.test.ts`                 → node environment (pure logic)
 // - `*.dom.test.ts(x)`          → jsdom environment (hooks / components) + jest-dom matchers
 export default defineConfig({
+    resolve: {
+        tsconfigPaths: true,
+    },
     test: {
         projects: [
             {

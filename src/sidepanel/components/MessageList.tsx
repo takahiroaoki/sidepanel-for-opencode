@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { NormalizedMessage } from '../../types/opencode'
+import type { NormalizedMessage } from '@/types/opencode'
 import { MessageItem } from './MessageItem'
 import styles from './MessageList.module.css'
 

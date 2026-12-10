@@ -1,4 +1,4 @@
-import type { ContextMode, PageContext } from '../../types/opencode'
+import type { ContextMode, PageContext } from '@/types/opencode'
 
 export const DEFAULT_MAX_CONTEXT_LENGTH = 30_000
 

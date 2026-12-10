@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { ConnectionState } from '../../../types/opencode'
-import type { SSEStatus } from '../../hooks/useSSE'
-import { Header } from '../Header'
+import type { SSEStatus } from '@/sidepanel//hooks/useSSE'
+import { Header } from '@/sidepanel/components/Header'
+import type { ConnectionState } from '@/types/opencode'
 
 function renderHeader(connection: ConnectionState, sseStatus: SSEStatus = 'idle') {
     const onOpenSettings = vi.fn()

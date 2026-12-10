@@ -1,4 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { connectAndDetect, createApiClient, type OpenCodeClient } from '@/sidepanel/lib/apiClient'
+import { type PendingSend, reconcilePending } from '@/sidepanel/lib/optimistic'
+import { buildPromptWithContext, getActivePageContext, PageContextError } from '@/sidepanel/lib/pageContext'
+import { PermissionTracker, upsertPermission } from '@/sidepanel/lib/permission'
+import { parseSlashCommand } from '@/sidepanel/lib/slashCommand'
+import { normalizeV2Event } from '@/sidepanel/lib/sseClient'
 import type {
     ConnectionSettings,
     ConnectionState,
@@ -10,13 +16,7 @@ import type {
     NormalizedSession,
     PermissionDecision,
     V2PermissionRequest,
-} from '../../types/opencode'
-import { connectAndDetect, createApiClient, type OpenCodeClient } from '../lib/apiClient'
-import { type PendingSend, reconcilePending } from '../lib/optimistic'
-import { buildPromptWithContext, getActivePageContext, PageContextError } from '../lib/pageContext'
-import { PermissionTracker, upsertPermission } from '../lib/permission'
-import { parseSlashCommand } from '../lib/slashCommand'
-import { normalizeV2Event } from '../lib/sseClient'
+} from '@/types/opencode'
 import { type SSEStatus, useSSE } from './useSSE'
 
 /** Streaming text keyed by assistant message ID, then content ordinal. */

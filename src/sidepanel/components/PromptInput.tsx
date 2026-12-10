@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
-import type { ContextMode, NormalizedCommand } from '../../types/opencode'
-import type { ContextPrefs } from '../hooks/useSettings'
-import { filterCommands, getSlashQuery, parseSlashCommand } from '../lib/slashCommand'
+import type { ContextPrefs } from '@/sidepanel/hooks/useSettings'
+import { filterCommands, getSlashQuery, parseSlashCommand } from '@/sidepanel/lib/slashCommand'
+import type { ContextMode, NormalizedCommand } from '@/types/opencode'
 import styles from './PromptInput.module.css'
 
 interface Props {

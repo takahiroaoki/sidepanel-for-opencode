@@ -1,4 +1,4 @@
-import type { NormalizedEvent } from '../../types/opencode'
+import type { NormalizedEvent } from '@/types/opencode'
 import type { FetchLike } from './apiClient'
 import { isPermissionDecision, parsePermissionRequest } from './permission'
 

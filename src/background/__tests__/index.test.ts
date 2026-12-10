@@ -13,7 +13,7 @@ function stubChrome(setPanelBehavior: (opts: { openPanelOnActionClick: boolean }
 
 async function loadBackground() {
     vi.resetModules()
-    await import('../index')
+    await import('@/background/index')
 }
 
 describe('background service worker', () => {

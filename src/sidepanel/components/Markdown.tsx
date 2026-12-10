@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react'
-import { type MdInline, parseInline, parseMarkdownBlocks } from '../lib/markdownFormatter'
+import { type MdInline, parseInline, parseMarkdownBlocks } from '@/sidepanel/lib/markdownFormatter'
 import { CopyButton } from './CopyButton'
 import styles from './Markdown.module.css'
 

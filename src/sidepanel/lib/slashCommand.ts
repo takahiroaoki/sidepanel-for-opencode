@@ -1,4 +1,4 @@
-import type { NormalizedCommand } from '../../types/opencode'
+import type { NormalizedCommand } from '@/types/opencode'
 
 export interface ParsedSlashCommand {
     /** Command name without the leading `/`. */

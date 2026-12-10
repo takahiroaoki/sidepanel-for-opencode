@@ -10,6 +10,9 @@ export default defineConfig({
         strictPort: true,
         cors: { origin: [/chrome-extension:\/\//] },
     },
+    resolve: {
+        tsconfigPaths: true,
+    },
     build: {
         outDir: 'dist',
         emptyOutDir: true,

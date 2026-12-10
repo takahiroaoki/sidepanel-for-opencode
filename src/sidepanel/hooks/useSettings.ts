@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { ConnectionSettings } from '../../types/opencode'
-import { DEFAULT_MAX_CONTEXT_LENGTH } from '../lib/pageContext'
+import { DEFAULT_MAX_CONTEXT_LENGTH } from '@/sidepanel/lib/pageContext'
+import type { ConnectionSettings } from '@/types/opencode'
 
 export const DEFAULT_SETTINGS: ConnectionSettings = {
     serverUrl: 'http://localhost:4096',

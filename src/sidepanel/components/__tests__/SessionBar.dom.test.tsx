@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import type { NormalizedSession } from '../../../types/opencode'
-import { formatUpdated, SessionBar, sessionLabel, shortId } from '../SessionBar'
+import { formatUpdated, SessionBar, sessionLabel, shortId } from '@/sidepanel/components/SessionBar'
+import type { NormalizedSession } from '@/types/opencode'
 
 const NOW = new Date(2026, 11, 9, 15, 30) // 2026-12-09 15:30 local
 

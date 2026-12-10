@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isChromeVersion, resolveExtensionVersion } from '../manifestVersion'
+import { isChromeVersion, resolveExtensionVersion } from '@/manifestVersion'
 
 describe('resolveExtensionVersion', () => {
     it('uses package.json version by default', () => {

@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { DEFAULT_CONTEXT_PREFS, DEFAULT_SETTINGS, useSettings } from '../useSettings'
+import { DEFAULT_CONTEXT_PREFS, DEFAULT_SETTINGS, useSettings } from '@/sidepanel/hooks/useSettings'
 
 /** Minimal in-memory chrome.storage.local fake that records calls. */
 function stubChromeStorage(initial: Record<string, unknown> = {}) {

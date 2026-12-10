@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeV2Event, SSEParser, subscribeSSE } from '../sseClient'
+import { normalizeV2Event, SSEParser, subscribeSSE } from '@/sidepanel/lib/sseClient'
 
 describe('SSEParser', () => {
     it('parses a single data event terminated by a blank line', () => {

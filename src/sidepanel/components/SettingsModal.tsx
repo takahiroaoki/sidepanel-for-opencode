@@ -1,6 +1,6 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
-import type { ConnectionSettings } from '../../types/opencode'
-import { DEFAULT_SETTINGS } from '../hooks/useSettings'
+import { DEFAULT_SETTINGS } from '@/sidepanel/hooks/useSettings'
+import type { ConnectionSettings } from '@/types/opencode'
 import styles from './SettingsModal.module.css'
 
 interface Props {

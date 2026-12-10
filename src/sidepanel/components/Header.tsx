@@ -1,5 +1,5 @@
-import type { ConnectionState } from '../../types/opencode'
-import type { SSEStatus } from '../hooks/useSSE'
+import type { SSEStatus } from '@/sidepanel/hooks/useSSE'
+import type { ConnectionState } from '@/types/opencode'
 import styles from './Header.module.css'
 
 interface Props {

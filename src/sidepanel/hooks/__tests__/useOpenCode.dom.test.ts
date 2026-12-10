@@ -1,27 +1,27 @@
 import { act, renderHook } from '@testing-library/react'
 import { useCallback, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { mergeStream, useOpenCode } from '@/sidepanel/hooks/useOpenCode'
+import { type SSEStatus, type UseSSEOptions, useSSE } from '@/sidepanel/hooks/useSSE'
+import { connectAndDetect, createApiClient, type OpenCodeClient } from '@/sidepanel/lib/apiClient'
+import { getActivePageContext, PageContextError } from '@/sidepanel/lib/pageContext'
 import type {
     ConnectionSettings,
     ConnectionState,
     NormalizedMessage,
     NormalizedSession,
     V2PermissionRequest,
-} from '../../../types/opencode'
-import { connectAndDetect, createApiClient, type OpenCodeClient } from '../../lib/apiClient'
-import { getActivePageContext, PageContextError } from '../../lib/pageContext'
-import { mergeStream, useOpenCode } from '../useOpenCode'
-import { type SSEStatus, type UseSSEOptions, useSSE } from '../useSSE'
+} from '@/types/opencode'
 
-vi.mock('../../lib/apiClient', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('../../lib/apiClient')>()
+vi.mock('@/sidepanel/lib/apiClient', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/sidepanel/lib/apiClient')>()
     return { ...actual, connectAndDetect: vi.fn(), createApiClient: vi.fn() }
 })
-vi.mock('../../lib/pageContext', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('../../lib/pageContext')>()
+vi.mock('@/sidepanel/lib/pageContext', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/sidepanel/lib/pageContext')>()
     return { ...actual, getActivePageContext: vi.fn() }
 })
-vi.mock('../useSSE', () => ({ useSSE: vi.fn() }))
+vi.mock('@/sidepanel/hooks/useSSE', () => ({ useSSE: vi.fn() }))
 
 // ---------------------------------------------------------------------------
 // Helpers

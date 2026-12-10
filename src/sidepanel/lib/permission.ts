@@ -1,4 +1,4 @@
-import type { PermissionDecision, V2PermissionRequest, V2PermissionSource } from '../../types/opencode'
+import type { PermissionDecision, V2PermissionRequest, V2PermissionSource } from '@/types/opencode'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
