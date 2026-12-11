@@ -40,22 +40,21 @@ jobs:
       - name: Build
         run: npm run build
 
-  notify:
-    needs: verify
-    if: ${{ !cancelled() }}
-    uses: takahiroaoki/workflows/.github/workflows/notify-slack.yml@main
-    secrets: inherit
-    with:
-      message: |-
-        ${{
-          format(
-            '{0} for {1} ({2}) — {3}',
-            needs.verify.result == 'success'
-              && '✅ CI passed'
-              || (needs.verify.result == 'failure' && '❌ CI failed' || format('⚠️ CI {0}', needs.verify.result)),
-            github.repository,
-            github.head_ref || github.ref_name,
-            github.event.pull_request.html_url
-              || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id)
-          )
-        }}
+      - name: Notify Slack
+        if: ${{ !cancelled() }}
+        uses: takahiroaoki/workflows/.github/actions/notify-slack@main
+        with:
+          webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}
+          message: |-
+            ${{
+              format(
+                '{0} for {1} ({2}) — {3}',
+                job.status == 'success'
+                  && '✅ CI passed'
+                  || (job.status == 'failure' && '❌ CI failed' || format('⚠️ CI {0}', job.status)),
+                github.repository,
+                github.head_ref || github.ref_name,
+                github.event.pull_request.html_url
+                  || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id)
+              )
+            }}
