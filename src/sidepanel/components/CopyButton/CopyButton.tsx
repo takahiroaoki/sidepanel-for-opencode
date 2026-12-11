@@ -4,10 +4,9 @@ import styles from './CopyButton.module.css'
 interface Props {
     text: string
     label?: string
-    className?: string
 }
 
-export function CopyButton({ text, label = 'Copy', className }: Props) {
+export function CopyButton({ text, label = 'Copy' }: Props) {
     const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
 
     useEffect(() => {
@@ -26,7 +25,7 @@ export function CopyButton({ text, label = 'Copy', className }: Props) {
     }
 
     return (
-        <button type="button" className={`${styles.button} ${className ?? ''}`} onClick={copy} aria-live="polite">
+        <button type="button" className={styles.button} onClick={copy} aria-live="polite">
             {state === 'copied' ? 'Copied' : state === 'failed' ? 'Failed' : label}
         </button>
     )
