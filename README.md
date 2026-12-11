@@ -14,9 +14,9 @@ npm run build        # type check + vite build → dist/
 1. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the `dist/` directory.
 2. Note the extension ID, then start the OpenCode server with that origin allowed via CORS:
 
-    ```sh
-    OPENCODE_PASSWORD=<password> opencode serve --port 4096 --cors chrome-extension://<EXTENSION_ID>
-    ```
+   ```sh
+   OPENCODE_PASSWORD=<password> opencode serve --port 4096 --cors chrome-extension://<EXTENSION_ID>
+   ```
 
 3. Click the toolbar icon to open the side panel. Open **Settings** (gear icon), enter the Server URL and the Password (the `OPENCODE_PASSWORD` you started the server with, or the server password shown in the startup log), then click **Save and reconnect**.
    The Basic auth username is fixed to `opencode`.

@@ -4,13 +4,13 @@
  * toggling the `open` attribute and firing a `close` event.
  */
 export function installDialogPolyfill(): void {
-    const proto = HTMLDialogElement.prototype
-    proto.showModal = function showModal(this: HTMLDialogElement) {
-        this.setAttribute('open', '')
-    }
-    proto.close = function close(this: HTMLDialogElement) {
-        if (!this.hasAttribute('open')) return
-        this.removeAttribute('open')
-        this.dispatchEvent(new Event('close'))
-    }
+  const proto = HTMLDialogElement.prototype
+  proto.showModal = function showModal(this: HTMLDialogElement) {
+    this.setAttribute('open', '')
+  }
+  proto.close = function close(this: HTMLDialogElement) {
+    if (!this.hasAttribute('open')) return
+    this.removeAttribute('open')
+    this.dispatchEvent(new Event('close'))
+  }
 }

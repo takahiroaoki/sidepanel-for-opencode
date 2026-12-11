@@ -4,7 +4,7 @@ import { afterEach, vi } from 'vitest'
 
 // Vitest globals are disabled, so Testing Library cannot register its own cleanup.
 afterEach(() => {
-    cleanup()
-    vi.unstubAllGlobals()
-    vi.useRealTimers()
+  cleanup()
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
 })
