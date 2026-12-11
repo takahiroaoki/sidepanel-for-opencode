@@ -1,5 +1,5 @@
 {
-    "json.schemaDownload.trustedDomains": {
-        "https://biomejs.dev/schemas/": true
-    }
+  "json.schemaDownload.trustedDomains": {
+    "https://biomejs.dev/schemas/": true
+  }
 }

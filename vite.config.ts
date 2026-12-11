@@ -4,17 +4,17 @@ import { defineConfig } from 'vite'
 import manifest from './src/manifest.ts'
 
 export default defineConfig({
-    plugins: [react(), crx({ manifest })],
-    server: {
-        port: 5173,
-        strictPort: true,
-        cors: { origin: [/chrome-extension:\/\//] },
-    },
-    resolve: {
-        tsconfigPaths: true,
-    },
-    build: {
-        outDir: 'dist',
-        emptyOutDir: true,
-    },
+  plugins: [react(), crx({ manifest })],
+  server: {
+    port: 5173,
+    strictPort: true,
+    cors: { origin: [/chrome-extension:\/\//] },
+  },
+  resolve: {
+    tsconfigPaths: true,
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+  },
 })

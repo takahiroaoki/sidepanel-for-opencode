@@ -1,142 +1,142 @@
 .dialog {
-    width: min(420px, calc(100vw - 24px));
-    max-height: calc(100vh - 24px);
-    padding: 0;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    background: var(--bg);
-    color: var(--fg);
-    box-shadow: var(--shadow);
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
 }
 
 .dialog::backdrop {
-    background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(1px);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(1px);
 }
 
 .form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
 }
 
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .header h2 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 650;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .close {
-    width: 24px;
-    height: 24px;
-    border: none;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--fg-muted);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--fg-muted);
 }
 
 .close:hover {
-    background: var(--bg-hover);
-    color: var(--fg);
+  background: var(--bg-hover);
+  color: var(--fg);
 }
 
 .field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .field label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--fg-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .field input {
-    width: 100%;
-    height: 30px;
-    padding: 0 8px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    background: var(--bg-elev);
-    font-size: 12.5px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  font-size: 12.5px;
 }
 
 .field input:focus-visible {
-    border-color: var(--accent);
+  border-color: var(--accent);
 }
 
 .inline {
-    display: flex;
-    gap: 6px;
+  display: flex;
+  gap: 6px;
 }
 
 .note {
-    margin: 0;
-    font-size: 11px;
-    color: var(--fg-subtle);
-    line-height: 1.45;
+  margin: 0;
+  font-size: 11px;
+  color: var(--fg-subtle);
+  line-height: 1.45;
 }
 
 .note code {
-    padding: 0 3px;
-    border-radius: 3px;
-    background: var(--code-bg);
-    font-size: 10.5px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--code-bg);
+  font-size: 10.5px;
 }
 
 .error {
-    margin: 0;
-    padding: 6px 8px;
-    border-radius: var(--radius);
-    background: var(--danger-soft);
-    color: var(--danger);
-    font-size: 12px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12px;
 }
 
 .footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
 }
 
 .primary,
 .ghost {
-    height: 30px;
-    padding: 0 12px;
-    border-radius: var(--radius);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    flex-shrink: 0;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .primary {
-    border: none;
-    background: var(--accent);
-    color: var(--accent-fg);
+  border: none;
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .primary:hover {
-    background: var(--accent-hover);
+  background: var(--accent-hover);
 }
 
 .ghost {
-    border: 1px solid var(--border-strong);
-    background: transparent;
-    color: var(--fg-muted);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--fg-muted);
 }
 
 .ghost:hover {
-    color: var(--fg);
+  color: var(--fg);
 }
